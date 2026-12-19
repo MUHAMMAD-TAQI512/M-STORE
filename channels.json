@@ -1,15 +1,6 @@
 {
   "taqi": {
     "name": "Taqi 3D Studio",
-    "script": "https://cdn.jsdelivr.net/gh/muhammad-taqi512/M-STORE@main/taqi.js",
-    "module": false,
-    "verified": true,
-    "category": "services",
-    "desc": "Premium 3D models for products — starting PKR 1,000. AR + WebXR ready.",
-    "avatar": "T",
-    "avatarClass": "",
-    "tags": ["3D Models", "AR", "WebXR"],
-    "listFee": 1000,
-    "expires": "2027-12-31"
+    "script": "https://cdn.jsdelivr.net/gh/muhammad-taqi512/M-STORE@main/taqi.js"
   }
 }
