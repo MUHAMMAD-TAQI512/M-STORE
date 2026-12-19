@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="E5A6YdboqIWN3AePDpDBcEXIyWhp4J1qDqBEqrg6Bw0" />  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M.STORE — Premium Gadgets, Insane Prices (PKR)</title>
-<meta name="description" content="M.STORE — Premium Earbuds, Wallets & Bundle Deals in PKR. 3D preview available.">
+<title>M.STUDIO — Premium Studio Directory</title>
+<meta name="description" content="M.STUDIO — Discover amazing studios. Apna studio list karwana hai? Paid listing only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -89,7 +88,7 @@ header{
 
 /* ============ HERO ============ */
 .hero{
-  max-width:1200px;margin:0 auto;padding:90px 22px 70px;
+  max-width:1200px;margin:0 auto;padding:86px 22px 60px;
   text-align:center;position:relative;
 }
 .pill{
@@ -112,7 +111,7 @@ header{
 }
 @keyframes shine{to{background-position:200% center}}
 .hero p{
-  max-width:620px;margin:0 auto 38px;color:var(--muted);
+  max-width:640px;margin:0 auto 38px;color:var(--muted);
   font-family:'Inter',sans-serif;font-size:1.06rem;line-height:1.7;
 }
 .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -144,7 +143,7 @@ header{
 
 /* ============ SECTION HEAD ============ */
 .section{max-width:1200px;margin:0 auto;padding:70px 22px}
-.section-head{text-align:center;margin-bottom:52px}
+.section-head{text-align:center;margin-bottom:48px}
 .section-head .tag{
   font-size:.78rem;letter-spacing:3px;text-transform:uppercase;
   color:var(--c1);font-weight:600;margin-bottom:14px;display:block;
@@ -153,211 +152,168 @@ header{
 .section-head h2 em{font-style:normal;background:linear-gradient(120deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .section-head p{color:var(--muted);margin-top:14px;font-family:'Inter',sans-serif;font-size:.98rem}
 
-/* ============ PRODUCT GRID ============ */
-.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.card{
+/* ============ SEARCH ============ */
+.search-wrap{max-width:520px;margin:0 auto 40px;position:relative}
+.search-wrap input{
+  width:100%;padding:15px 22px 15px 50px;border-radius:100px;
+  border:1px solid var(--stroke);background:var(--surface);
+  color:var(--text);font-family:'Inter',sans-serif;font-size:.95rem;
+  outline:none;transition:border-color .25s, box-shadow .25s;
+}
+.search-wrap input::placeholder{color:#6d6a85}
+.search-wrap input:focus{border-color:rgba(0,224,255,.55);box-shadow:0 0 0 4px rgba(0,224,255,.1)}
+.search-wrap .icon{
+  position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:1rem;pointer-events:none;
+}
+
+/* ============ CHANNEL GRID ============ */
+.channels-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:22px;
+}
+.channel-card{
   position:relative;border-radius:var(--r);
   border:1px solid var(--stroke);
   background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
-  overflow:hidden;
+  overflow:hidden;display:flex;flex-direction:column;
   transition:transform .4s cubic-bezier(.2,.8,.3,1), border-color .4s, box-shadow .4s;
-  display:flex;flex-direction:column;
 }
-.card::before{
-  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+.channel-card::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(0,224,255,.13),transparent 62%);
-  opacity:0;transition:opacity .45s;z-index:1;
+  opacity:0;transition:opacity .45s;
 }
-.card:hover::before{opacity:1}
-.card:hover{transform:translateY(-8px);border-color:rgba(0,224,255,.35);box-shadow:0 30px 70px -34px rgba(0,224,255,.55)}
-
-.card-media{
-  position:relative;aspect-ratio:4/3;display:grid;place-items:center;
-  padding:26px;overflow:hidden;
-  background:radial-gradient(circle at 50% 45%,rgba(0,224,255,.16),transparent 68%);
+.channel-card:hover::before{opacity:1}
+.channel-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(0,224,255,.35);
+  box-shadow:0 30px 70px -34px rgba(0,224,255,.55);
 }
-.card-media::after{
+.channel-cover{
+  position:relative;height:104px;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(135deg,rgba(0,224,255,.35),rgba(168,85,247,.35));
+}
+.channel-cover::after{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 55%,rgba(6,6,11,.85) 100%);
+  background:linear-gradient(180deg,transparent 30%,rgba(6,6,11,.92) 100%);
 }
-.card-media img{
-  width:100%;height:100%;object-fit:contain;
-  filter:drop-shadow(0 26px 40px rgba(0,0,0,.65));
-  transition:transform .55s cubic-bezier(.2,.8,.3,1);
-  position:relative;z-index:1;
+.channel-cover.alt1{background:linear-gradient(135deg,rgba(255,45,117,.4),rgba(255,138,61,.4))}
+.channel-cover.alt2{background:linear-gradient(135deg,rgba(38,255,156,.35),rgba(0,224,255,.35))}
+.channel-cover.alt3{background:linear-gradient(135deg,rgba(168,85,247,.4),rgba(255,45,117,.4))}
+.channel-cover.alt4{background:linear-gradient(135deg,rgba(255,217,61,.35),rgba(255,138,61,.35))}
+.channel-cover.alt5{background:linear-gradient(135deg,rgba(91,141,239,.4),rgba(168,85,247,.4))}
+.channel-avatar{
+  position:relative;z-index:2;
+  width:72px;height:72px;border-radius:50%;
+  display:grid;place-items:center;
+  font-weight:700;font-size:1.65rem;color:#05050a;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  border:2px solid rgba(255,255,255,.18);
+  box-shadow:0 0 30px -8px rgba(0,224,255,.9);
 }
-.card:hover .card-media img{transform:scale(1.09) rotate(-2deg)}
-.badge{
-  position:absolute;top:16px;left:16px;z-index:3;
-  padding:7px 14px;border-radius:100px;font-size:.72rem;font-weight:700;
-  letter-spacing:.8px;text-transform:uppercase;
-  background:linear-gradient(135deg,var(--c1),var(--c2));color:#05050a;
-  box-shadow:0 8px 22px -8px rgba(0,224,255,.85);
-}
-.badge.hot{background:linear-gradient(135deg,var(--c3),#ff8a3d);color:#fff}
+.channel-avatar.alt1{background:linear-gradient(135deg,#ff2d75,#ff8a3d)}
+.channel-avatar.alt2{background:linear-gradient(135deg,#26ff9c,#00e0ff)}
+.channel-avatar.alt3{background:linear-gradient(135deg,#a855f7,#ff2d75)}
+.channel-avatar.alt4{background:linear-gradient(135deg,#ffd93d,#ff8a3d)}
+.channel-avatar.alt5{background:linear-gradient(135deg,#5b8def,#a855f7)}
 
-.card-body{padding:8px 26px 28px;display:flex;flex-direction:column;gap:12px;flex:1;position:relative;z-index:2}
-.card-body h3{font-size:1.35rem;letter-spacing:-.6px;font-weight:600}
-.card-body .desc{color:var(--muted);font-family:'Inter',sans-serif;font-size:.9rem;line-height:1.6;flex:1}
-.price-row{display:flex;align-items:baseline;gap:12px;margin-top:2px}
-.price{font-size:1.9rem;font-weight:700;letter-spacing:-1.2px;
-  background:linear-gradient(135deg,#fff,#b8b2e0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.price-old{color:#6d6a85;text-decoration:line-through;font-size:1rem;font-weight:500}
-.save-tag{
-  font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:8px;
-  background:rgba(38,255,156,.13);color:#26ff9c;border:1px solid rgba(38,255,156,.3);
+.channel-body{
+  padding:18px 22px 20px;display:flex;flex-direction:column;gap:8px;
+  flex:1;position:relative;z-index:2;
 }
-.actions{display:flex;gap:10px;margin-top:6px}
-.actions .btn{flex:1;padding:13px 16px;font-size:.88rem}
+.channel-name{
+  font-size:1.15rem;font-weight:600;letter-spacing:-.3px;
+  display:flex;align-items:center;gap:7px;
+}
+.channel-verified{
+  display:inline-grid;place-items:center;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--c1);color:#05050a;
+  font-size:.62rem;font-weight:700;flex-shrink:0;
+}
+.channel-handle{
+  font-size:.84rem;color:var(--c1);font-weight:600;
+  font-family:'Inter',sans-serif;
+}
+.channel-desc{
+  color:var(--muted);font-family:'Inter',sans-serif;
+  font-size:.88rem;line-height:1.6;flex:1;
+}
+.channel-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.channel-tag{
+  font-size:.72rem;padding:5px 11px;border-radius:100px;
+  border:1px solid var(--stroke);background:rgba(255,255,255,.04);
+  color:#cfcbe8;font-family:'Inter',sans-serif;
+}
+.channel-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px;border-top:1px solid var(--stroke);
+  font-size:.86rem;font-weight:600;color:var(--c1);
+  position:relative;z-index:2;
+}
+.channel-foot .arrow{transition:transform .3s}
+.channel-card:hover .channel-foot .arrow{transform:translateX(5px)}
 
-/* ============ BUNDLE ============ */
-.bundle{
-  grid-column:1 / -1;
+/* states */
+.channels-loading,.channels-empty,.channels-error{
+  grid-column:1/-1;text-align:center;padding:52px 20px;
+  color:var(--muted);font-family:'Inter',sans-serif;font-size:.95rem;
+}
+.spinner{
+  width:34px;height:34px;border:3px solid var(--stroke);
+  border-top-color:var(--c1);border-radius:50%;
+  animation:spin 1s linear infinite;margin:0 auto 14px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ PRICING ============ */
+.pricing-wrap{display:flex;justify-content:center}
+.plan{
+  position:relative;overflow:hidden;
+  max-width:520px;width:100%;
   border-radius:calc(var(--r) + 6px);
   border:1px solid rgba(168,85,247,.35);
   background:
-    radial-gradient(circle at 12% 20%,rgba(0,224,255,.16),transparent 45%),
-    radial-gradient(circle at 88% 80%,rgba(255,45,117,.16),transparent 45%),
+    radial-gradient(circle at 15% 0%,rgba(0,224,255,.18),transparent 55%),
+    radial-gradient(circle at 85% 100%,rgba(168,85,247,.2),transparent 55%),
     linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
-  padding:38px;
-  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
-  position:relative;overflow:hidden;
+  padding:clamp(30px,4vw,46px);
+  text-align:center;
   transition:box-shadow .4s, transform .4s;
 }
-.bundle:hover{box-shadow:0 40px 90px -46px rgba(168,85,247,.85);transform:translateY(-4px)}
-.bundle::before{
-  content:'';position:absolute;top:-50%;left:-20%;width:60%;height:200%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);
-  transform:rotate(18deg);animation:sweep 7s ease-in-out infinite;
+.plan:hover{box-shadow:0 40px 90px -46px rgba(168,85,247,.85);transform:translateY(-4px)}
+.plan-badge{
+  display:inline-block;padding:8px 18px;border-radius:100px;
+  font-size:.74rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--c1),var(--c2));color:#05050a;
+  margin-bottom:20px;
 }
-@keyframes sweep{0%,100%{left:-40%}50%{left:110%}}
-.bundle-visual{position:relative;display:grid;place-items:center;min-height:250px}
-.bundle-visual .ring{
-  position:absolute;width:280px;height:280px;border-radius:50%;
-  border:1px dashed rgba(255,255,255,.14);animation:spin 24s linear infinite;
+.plan-price{
+  font-size:clamp(2.2rem,5vw,3rem);font-weight:700;letter-spacing:-2px;
+  background:linear-gradient(120deg,var(--c1),var(--c2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:6px;
 }
-.bundle-visual .ring.r2{width:200px;height:200px;border-style:solid;border-color:rgba(0,224,255,.16);animation-direction:reverse;animation-duration:18s}
-@keyframes spin{to{transform:rotate(360deg)}}
-.bundle-imgs{display:flex;align-items:center;justify-content:center;gap:6px;position:relative;z-index:2}
-.bundle-imgs img{
-  width:46%;max-width:170px;object-fit:contain;
-  filter:drop-shadow(0 24px 38px rgba(0,0,0,.7));
-  animation:bob 4.5s ease-in-out infinite;
+.plan-price small{
+  font-size:.95rem;font-weight:500;letter-spacing:0;
+  color:var(--muted);-webkit-text-fill-color:var(--muted);
 }
-.bundle-imgs img:last-child{animation-delay:-2.2s}
-@keyframes bob{50%{transform:translateY(-14px)}}
-.bundle-info h3{font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-1.4px;line-height:1.15;margin-bottom:12px}
-.bundle-info h3 em{font-style:normal;background:linear-gradient(120deg,var(--c1),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.bundle-info p{color:var(--muted);font-family:'Inter',sans-serif;font-size:.95rem;line-height:1.7;margin-bottom:20px}
-.bundle-list{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.bundle-list li{
-  font-size:.83rem;padding:8px 15px;border-radius:100px;
-  border:1px solid var(--stroke);background:rgba(255,255,255,.04);color:#cfcbe8;
+.plan-list{
+  list-style:none;text-align:left;
+  display:flex;flex-direction:column;gap:11px;
+  margin:26px 0 30px;
 }
-.bundle-list li::before{content:'✓ ';color:#26ff9c;font-weight:700}
-.bundle-price{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
-.bundle-price .now{
-  font-size:2.6rem;font-weight:700;letter-spacing:-2px;
-  background:linear-gradient(120deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent;
+.plan-list li{
+  font-size:.92rem;color:#cfcbe8;font-family:'Inter',sans-serif;
+  display:flex;gap:10px;align-items:flex-start;line-height:1.5;
 }
-.bundle-price .was{color:#6d6a85;text-decoration:line-through;font-size:1.15rem}
-/* countdown */
-.countdown{display:flex;gap:10px;margin-bottom:24px}
-.cd-box{
-  min-width:66px;padding:10px 8px;border-radius:14px;text-align:center;
-  border:1px solid var(--stroke);background:rgba(255,255,255,.04);
-}
-.cd-box span{display:block;font-size:1.35rem;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
-.cd-box small{font-size:.64rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-family:'Inter',sans-serif}
-
-/* ============ CHANNELS (NEW) ============ */
-.channels-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
-  gap:16px;
-}
-.channel-btn{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:16px 20px;
-  border-radius:18px;
-  border:1px solid var(--stroke);
-  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
-  transition:transform .3s cubic-bezier(.2,.8,.3,1), border-color .3s, box-shadow .3s;
-  position:relative;
-  overflow:hidden;
-}
-.channel-btn::before{
-  content:'';
-  position:absolute;inset:0;
-  background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(0,224,255,.15),transparent 65%);
-  opacity:0;transition:opacity .4s;pointer-events:none;
-}
-.channel-btn:hover::before{opacity:1}
-.channel-btn:hover{
-  transform:translateY(-4px);
-  border-color:rgba(0,224,255,.5);
-  box-shadow:0 24px 50px -26px rgba(0,224,255,.6);
-}
-.channel-btn .ch-avatar{
-  width:52px;height:52px;border-radius:50%;flex-shrink:0;
-  display:grid;place-items:center;
-  font-weight:700;font-size:1.25rem;
-  background:linear-gradient(135deg,var(--c1),var(--c2));
-  color:#05050a;
-  border:2px solid rgba(255,255,255,.15);
-  box-shadow:0 0 22px -8px rgba(0,224,255,.9);
-}
-.channel-btn .ch-avatar.alt1{background:linear-gradient(135deg,#ff2d75,#ff8a3d)}
-.channel-btn .ch-avatar.alt2{background:linear-gradient(135deg,#26ff9c,#00e0ff)}
-.channel-btn .ch-avatar.alt3{background:linear-gradient(135deg,#a855f7,#ff2d75)}
-.channel-btn .ch-avatar.alt4{background:linear-gradient(135deg,#ffd93d,#ff8a3d)}
-.channel-btn .ch-avatar.alt5{background:linear-gradient(135deg,#5b8def,#a855f7)}
-.channel-btn .ch-info{
-  flex:1;min-width:0;
-  display:flex;flex-direction:column;gap:4px;
-}
-.channel-btn .ch-name{
-  font-size:1rem;font-weight:600;letter-spacing:-.3px;
-  display:flex;align-items:center;gap:6px;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.channel-btn .ch-verified{
-  display:inline-grid;place-items:center;
-  width:15px;height:15px;border-radius:50%;
-  background:var(--c1);color:#05050a;
-  font-size:.6rem;font-weight:700;flex-shrink:0;
-}
-.channel-btn .ch-handle{
-  font-size:.82rem;color:var(--c1);font-weight:600;
+.plan-list li::before{content:'✓';color:#26ff9c;font-weight:700;flex-shrink:0}
+.plan .btn{width:100%}
+.plan-note{
+  margin-top:16px;font-size:.82rem;color:#6d6a85;
   font-family:'Inter',sans-serif;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.channel-btn .ch-arrow{
-  color:var(--muted);font-size:1.1rem;
-  transition:transform .3s, color .3s;
-  flex-shrink:0;
-}
-.channel-btn:hover .ch-arrow{
-  transform:translateX(4px);
-  color:var(--c1);
-}
-.channels-loading,.channels-empty,.channels-error{
-  grid-column:1/-1;
-  text-align:center;
-  padding:48px 20px;
-  color:var(--muted);
-  font-family:'Inter',sans-serif;
-  font-size:.95rem;
-}
-.spinner{
-  width:34px;height:34px;
-  border:3px solid var(--stroke);
-  border-top-color:var(--c1);
-  border-radius:50%;
-  animation:spin 1s linear infinite;
-  margin:0 auto 14px;
 }
 
 /* ============ CONTACT ============ */
@@ -388,26 +344,21 @@ footer{border-top:1px solid var(--stroke);margin-top:40px}
 .foot-links a{transition:color .25s}
 .foot-links a:hover{color:var(--c1)}
 
-/* ============ REVEAL ANIMATION ============ */
+/* ============ REVEAL ============ */
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.3,1),transform .8s cubic-bezier(.2,.8,.3,1)}
 .reveal.in{opacity:1;transform:none}
 
 /* ============ RESPONSIVE ============ */
 @media (max-width:900px){
-  .products-grid{grid-template-columns:1fr}
-  .bundle{grid-template-columns:1fr;padding:30px 24px;gap:26px}
   .nav-links{display:none}
 }
 @media (max-width:560px){
   .hero{padding:64px 18px 50px}
   .hero h1{letter-spacing:-1.5px}
   .btn{padding:13px 24px;font-size:.9rem}
-  .actions{flex-direction:column}
   .stats{gap:22px}
-  .countdown{gap:7px}
-  .cd-box{min-width:56px;padding:8px 6px}
-  .foot{justify-content:center;text-align:center}
   .channels-grid{grid-template-columns:1fr}
+  .foot{justify-content:center;text-align:center}
 }
 </style>
 </head>
@@ -424,133 +375,44 @@ footer{border-top:1px solid var(--stroke);margin-top:40px}
 <!-- NAV -->
 <header>
   <nav class="nav">
-    <a href="#" class="logo"><span class="dot">M</span><span>.STORE</span></a>
+    <a href="#" class="logo"><span class="dot">M</span><span>.STUDIO</span></a>
     <div class="nav-links">
-      <a href="#products">Products</a>
-      <a href="#bundle">Bundle Deal</a>
       <a href="#channels">Channels</a>
+      <a href="#pricing">List Your Channel</a>
       <a href="#contact">Contact</a>
     </div>
-    <a href="https://slora-slora-v1.hf.space" target="_blank" rel="noopener" class="nav-cta">Order Now</a>
+    <a href="https://mustjab-king-lyra.hf.space/" target="_blank" rel="noopener" class="nav-cta">Contact Now</a>
   </nav>
 </header>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="pill"><span class="live"></span> Limited Time Bundle Offer — Live Now</div>
-  <h1>Premium Gadgets.<br><span class="grad">Insane Prices.</span></h1>
-  <p>M.STORE brings you hand-picked earbuds &amp; wallets with a 3D preview experience. Bundle deal mein dono cheezein sirf PKR 2,000 mein — kuch dino ke liye.</p>
+  <div class="pill"><span class="live"></span> Premium Studio Directory — Live Now</div>
+  <h1>Discover Amazing<br><span class="grad">Channels.</span></h1>
+  <p>M.STUDIO par sirf verified channels listed hote hain. Neeche browse karo aur apna favourite channel dekho. Apna channel list karwana hai? Paid listing ke liye contact karo.</p>
   <div class="hero-actions">
-    <a href="#bundle" class="btn btn-primary">Grab Bundle — PKR 2,000</a>
-    <a href="#products" class="btn btn-ghost">Explore Products</a>
+    <a href="#channels" class="btn btn-primary">Browse Channels</a>
+    <a href="#pricing" class="btn btn-ghost">List Your Channel</a>
   </div>
 
   <div class="stats">
-    <div class="stat"><b><i>4.9★</i></b><small>Rating</small></div>
-    <div class="stat"><b><i>2,500+</i></b><small>Happy Buyers</small></div>
-    <div class="stat"><b><i>3D</i></b><small>Live Preview</small></div>
+    <div class="stat"><b><i id="stat-count">0</i></b><small>Channels</small></div>
     <div class="stat"><b><i>24/7</i></b><small>Support</small></div>
+    <div class="stat"><b><i>100%</i></b><small>Verified</small></div>
   </div>
 </section>
 
-<!-- PRODUCTS -->
-<section class="section" id="products">
-  <div class="section-head reveal">
-    <span class="tag">Our Collection</span>
-    <h2>Handpicked <em>Essentials</em></h2>
-    <p>Har product ka 3D model live demo available hai — kharidne se pehle dekho.</p>
-  </div>
-
-  <div class="products-grid">
-
-    <!-- EARBUDS -->
-    <article class="card reveal">
-      <div class="card-media">
-        <span class="badge">Best Seller</span>
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScHKMY671uZRkzhEmE96IKXVaNcDR59GK6jH93u9OgIQ&amp;s" alt="M.Pods Wireless Earbuds" loading="lazy">
-      </div>
-      <div class="card-body">
-        <h3>M.Pods Wireless Earbuds</h3>
-        <p class="desc">Deep bass, ultra-low latency, 30+ hours playtime with case. Crystal-clear calls &amp; touch controls.</p>
-        <div class="price-row">
-          <span class="price">PKR 2,000</span>
-        </div>
-        <div class="actions">
-          <a href="https://slora-slora-v1.hf.space" target="_blank" rel="noopener" class="btn btn-primary">Buy Now</a>
-          <a href="1.html" target="_blank" rel="noopener" class="btn btn-ghost">3D Model</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- WALLET -->
-    <article class="card reveal">
-      <div class="card-media">
-        <span class="badge">Premium</span>
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQskuXH0BiUD5CDFqkgTYa6_-SgGAZW2_LBByx7bAv7_g&amp;s=10" alt="M.Card Leather Wallet" loading="lazy">
-      </div>
-      <div class="card-body">
-        <h3>M.Card Leather Wallet</h3>
-        <p class="desc">Slim RFID-blocking design with premium leather finish. 8 card slots + hidden cash compartment.</p>
-        <div class="price-row">
-          <span class="price">PKR 1,500</span>
-        </div>
-        <div class="actions">
-          <a href="https://slora-slora-v1.hf.space" target="_blank" rel="noopener" class="btn btn-primary">Buy Now</a>
-          <a href="2.html" target="_blank" rel="noopener" class="btn btn-ghost">3D Model</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- BUNDLE -->
-    <article class="bundle reveal" id="bundle">
-      <div class="bundle-visual">
-        <div class="ring"></div>
-        <div class="ring r2"></div>
-        <div class="bundle-imgs">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScHKMY671uZRkzhEmE96IKXVaNcDR59GK6jH93u9OgIQ&amp;s" alt="Earbuds">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQskuXH0BiUD5CDFqkgTYa6_-SgGAZW2_LBByx7bAv7_g&amp;s=10" alt="Wallet">
-        </div>
-      </div>
-
-      <div class="bundle-info">
-        <h3>Bundle Deal — <em>Earbuds + Wallet</em></h3>
-        <p>Dono products ek saath. Alag se kharidne par PKR 3,500 lagte, ab sirf PKR 2,000 mein — limited time only.</p>
-
-        <ul class="bundle-list">
-          <li>Free Shipping</li>
-          <li>3D Preview Included</li>
-          <li>Cash on Delivery</li>
-        </ul>
-
-        <div class="countdown" aria-label="Offer countdown">
-          <div class="cd-box"><span id="cd-d">00</span><small>Days</small></div>
-          <div class="cd-box"><span id="cd-h">00</span><small>Hours</small></div>
-          <div class="cd-box"><span id="cd-m">00</span><small>Mins</small></div>
-          <div class="cd-box"><span id="cd-s">00</span><small>Secs</small></div>
-        </div>
-
-        <div class="bundle-price">
-          <span class="now">PKR 2,000</span>
-          <span class="was">PKR 3,500</span>
-          <span class="save-tag">Save PKR 1,500</span>
-        </div>
-
-        <div class="actions" style="max-width:430px">
-          <a href="https://slora-slora-v1.hf.space" target="_blank" rel="noopener" class="btn btn-primary">Place Order</a>
-          <a href="1.html" target="_blank" rel="noopener" class="btn btn-ghost">View 3D</a>
-        </div>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- ============ CHANNELS (NEW SECTION) ============ -->
+<!-- CHANNELS -->
 <section class="section" id="channels">
   <div class="section-head reveal">
-    <span class="tag">Verified Channels</span>
-    <h2>Explore <em>@Channels</em></h2>
-    <p>Har channel apna @username rakhta hai — click karke unka project dekho.</p>
+    <span class="tag">The Directory</span>
+    <h2>All <em>Channels</em></h2>
+    <p>Har channel ka apna @handle hai — click karke unka channel dekho.</p>
+  </div>
+
+  <div class="search-wrap reveal">
+    <span class="icon">⌕</span>
+    <input id="channel-search" type="search" placeholder="Channel search karo — naam ya @username" autocomplete="off">
   </div>
 
   <div class="channels-grid" id="channels-grid">
@@ -561,14 +423,41 @@ footer{border-top:1px solid var(--stroke);margin-top:40px}
   </div>
 </section>
 
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-head reveal">
+    <span class="tag">Paid Listings Only</span>
+    <h2>Apna Channel <em>List Karwana Hai?</em></h2>
+    <p>M.STUDIO par sirf paid channels list hote hain. Ek dafa payment karo aur apna channel sab ke samne lao.</p>
+  </div>
+
+  <div class="pricing-wrap reveal">
+    <div class="plan">
+      <div class="plan-badge">Channel Listing</div>
+      <div class="plan-price">PKR 500 <small>/ month</small></div>
+
+      <ul class="plan-list">
+        <li>Verified badge — trust build karo</li>
+        <li>Channel card with name, @handle &amp; description</li>
+        <li>Direct "Visit Channel" link</li>
+        <li>Top placement in the directory</li>
+        <li>24/7 support</li>
+      </ul>
+
+      <a href="https://mustjab-king-lyra.hf.space/" target="_blank" rel="noopener" class="btn btn-primary">Contact &amp; Pay Now</a>
+      <p class="plan-note">Bina payment ke koi channel list nahi hoga.</p>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="section" id="contact">
   <div class="contact-card reveal">
-    <h2>Apna Channel Ya Brand <em>Banana Hai?</em></h2>
-    <p>Hum aapke liye professional website, 3D product showcase aur complete setup bana ke dete hain. Neeche button dabao aur contact karo — baat karke apna channel ya store shuru karo.</p>
+    <h2>Apna Channel Ya Brand <em>List Karwana Hai?</em></h2>
+    <p>Neeche button dabao aur hum se baat karo — payment ke baad aapka channel is directory mein add kar diya jayega.</p>
     <div class="hero-actions">
-      <a href="https://slora-slora-v1.hf.space" target="_blank" rel="noopener" class="btn btn-primary">Contact Now</a>
-      <a href="https://slora-slora-v1.hf.space" target="_blank" rel="noopener" class="btn btn-ghost">Place Order</a>
+      <a href="https://mustjab-king-lyra.hf.space/" target="_blank" rel="noopener" class="btn btn-primary">Contact Now</a>
+      <a href="#pricing" class="btn btn-ghost">See Pricing</a>
     </div>
   </div>
 </section>
@@ -576,12 +465,11 @@ footer{border-top:1px solid var(--stroke);margin-top:40px}
 <!-- FOOTER -->
 <footer>
   <div class="foot">
-    <div>© <span id="year"></span> M.STORE — All rights reserved. Prices in PKR.</div>
+    <div>© <span id="year"></span> M.STUDIO — All rights reserved.</div>
     <div class="foot-links">
-      <a href="#products">Products</a>
-      <a href="#bundle">Bundle</a>
       <a href="#channels">Channels</a>
-      <a href="https://slora-slora-v1.hf.space" target="_blank" rel="noopener">Order</a>
+      <a href="#pricing">List Your Channel</a>
+      <a href="https://mustjab-king-lyra.hf.space/" target="_blank" rel="noopener">Contact</a>
     </div>
   </div>
 </footer>
@@ -602,102 +490,136 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
   io.observe(el);
 });
 
-/* ---------- Card Mouse Glow ---------- */
-document.querySelectorAll('.card').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  });
-});
-
-/* ---------- Countdown (3 days, auto-refresh) ---------- */
-const KEY = 'mstore_offer_end';
-let end = parseInt(localStorage.getItem(KEY), 10);
-if (!end || isNaN(end) || end < Date.now()) {
-  end = Date.now() + 3 * 24 * 60 * 60 * 1000;
-  localStorage.setItem(KEY, end);
-}
-
-const pad = n => String(n).padStart(2, '0');
-const el = {
-  d: document.getElementById('cd-d'),
-  h: document.getElementById('cd-h'),
-  m: document.getElementById('cd-m'),
-  s: document.getElementById('cd-s')
-};
-
-function tick() {
-  let diff = end - Date.now();
-  if (diff <= 0) { end = Date.now() + 3 * 24 * 60 * 60 * 1000; localStorage.setItem(KEY, end); diff = end - Date.now(); }
-  const s = Math.floor(diff / 1000);
-  el.d.textContent = pad(Math.floor(s / 86400));
-  el.h.textContent = pad(Math.floor(s % 86400 / 3600));
-  el.m.textContent = pad(Math.floor(s % 3600 / 60));
-  el.s.textContent = pad(s % 60);
-}
-tick();
-setInterval(tick, 1000);
-
 /* ====================================================
-   CHANNELS LOADER (NEW)
-   Fetches /channels.json → shows a button for each
-   Click → /@username opens
+   CHANNELS LOADER
+   Sirf /channels.json se data aata hai — koi demo
+   ya fallback data nahi. Agar file empty ya missing
+   hai to empty/error state dikhta hai.
+   Format:
+   {
+     "username": {
+        "name": "My Channel",
+        "avatar": "M",
+        "avatarClass": "alt1",     // optional
+        "verified": true,          // optional
+        "url": "https://...",      // optional (default: /@username)
+        "tags": ["Music","Video"], // optional
+        "desc": "Short description"
+     }
+   }
    ==================================================== */
-(function loadChannels() {
-  const grid = document.getElementById('channels-grid');
+(function () {
+  const grid   = document.getElementById('channels-grid');
+  const search = document.getElementById('channel-search');
+  const stat   = document.getElementById('stat-count');
   if (!grid) return;
 
   function escapeHtml(s) {
-    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    return String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
   }
 
-  fetch('/channels.json', { cache: 'no-store' })
-    .then(res => {
+  let allChannels = [];
+
+  function cardHTML(c) {
+    const url        = c.url || ('/@' + encodeURIComponent(c.username));
+    const avatarCls  = c.avatarClass ? ' ' + c.avatarClass : '';
+    const coverCls   = c.avatarClass ? ' ' + c.avatarClass : '';
+    const avatar     = c.avatar || (c.username ? c.username[0].toUpperCase() : '?');
+    const verified   = c.verified ? '<span class="channel-verified">✓</span>' : '';
+    const name       = c.name || c.username;
+    const tags       = Array.isArray(c.tags)
+      ? `<div class="channel-tags">${c.tags.map(t => `<span class="channel-tag">${escapeHtml(t)}</span>`).join('')}</div>`
+      : '';
+    const desc       = c.desc ? `<p class="channel-desc">${escapeHtml(c.desc)}</p>` : '<p class="channel-desc"></p>';
+
+    return `
+      <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="channel-card">
+        <div class="channel-cover${coverCls}">
+          <div class="channel-avatar${avatarCls}">${escapeHtml(avatar)}</div>
+        </div>
+        <div class="channel-body">
+          <div class="channel-name">${escapeHtml(name)} ${verified}</div>
+          <div class="channel-handle">@${escapeHtml(c.username)}</div>
+          ${desc}
+          ${tags}
+        </div>
+        <div class="channel-foot">
+          <span>Visit Channel</span>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+    `;
+  }
+
+  function render(list) {
+    if (!list.length) {
+      grid.innerHTML = '<div class="channels-empty">No channels listed yet. Be the first to join!</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(cardHTML).join('');
+
+    /* Mouse glow */
+    grid.querySelectorAll('.channel-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  function updateCount(n) {
+    if (stat) stat.textContent = n;
+  }
+
+  async function load() {
+    try {
+      const res = await fetch('/channels.json', { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    })
-    .then(data => {
+      const data = await res.json();
       const entries = Object.entries(data || {});
 
       if (entries.length === 0) {
-        grid.innerHTML = '<div class="channels-empty">No channels listed yet. Be the first to join!</div>';
+        allChannels = [];
+        render(allChannels);
+        updateCount(0);
         return;
       }
 
-      grid.innerHTML = entries.map(([username, ch]) => {
-        const avatarClass = ch.avatarClass ? ' ' + ch.avatarClass : '';
-        const avatar = ch.avatar || username[0].toUpperCase();
-        const verified = ch.verified
-          ? '<span class="ch-verified">✓</span>'
-          : '';
-        const name = ch.name || username;
-
-        return `
-          <a href="/@${encodeURIComponent(username)}" class="channel-btn" data-username="${escapeHtml(username)}">
-            <div class="ch-avatar${avatarClass}">${escapeHtml(avatar)}</div>
-            <div class="ch-info">
-              <div class="ch-name">${escapeHtml(name)} ${verified}</div>
-              <div class="ch-handle">@${escapeHtml(username)}</div>
-            </div>
-            <div class="ch-arrow">→</div>
-          </a>
-        `;
-      }).join('');
-
-      // Mouse glow on each channel button
-      grid.querySelectorAll('.channel-btn').forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-          const r = btn.getBoundingClientRect();
-          btn.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          btn.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      });
-    })
-    .catch(err => {
-      console.error('[M.STORE] Failed to load channels:', err);
+      allChannels = entries.map(([username, c]) => ({ username, ...c }));
+      render(allChannels);
+      updateCount(allChannels.length);
+    } catch (err) {
+      console.error('[M.STUDIO] Failed to load channels:', err);
       grid.innerHTML = '<div class="channels-error">Could not load channels. Please refresh the page.</div>';
+      updateCount(0);
+    }
+  }
+
+  /* Search filter */
+  if (search) {
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      if (!q) { render(allChannels); return; }
+
+      const filtered = allChannels.filter(c => {
+        const hay = [
+          c.name || '',
+          c.username || '',
+          c.desc || '',
+          ...(Array.isArray(c.tags) ? c.tags : [])
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      render(filtered);
     });
+  }
+
+  load();
 })();
 </script>
 </body>
