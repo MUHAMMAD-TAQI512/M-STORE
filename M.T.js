@@ -181,9 +181,10 @@
     <p class="mt-sub"><i>A Flagship AI Research &amp; Model Development Division of <a href="https://taqi-company.duckdns.org/">M.TAQI-COMPANY</a></i></p>
 
     <p class="mt-badges">
-      <a href="https://huggingface.co/M-TAQI-STUDIO"><img src="https://img.shields.io/badge/🤗_Hugging_Face-M--TAQI--STUDIO-FFD21E?style=for-the-badge" alt="HF Organization"></a>
-      <a href="https://github.com/M-TAQI-STUDIO"><img src="https://img.shields.io/badge/👑_GITHUB-M--TAQI--STUDIO-FFD21E?style=for-the-badge" alt="GITHUB Organization"></a>
-      <a href="https://m-taqi-studio.oneapp.dev/"><img src="https://img.shields.io/badge/🤗_ONEAPP-M--TAQI--STUDIO-FFD21E?style=for-the-badge" alt="ONEAPP Organization"></a>
+      <a href="https://huggingface.co/M-TAQI-STUDIO"><img src="https://img.shields.io/badge/🤗_Hugging_Face-M.TAQI--STUDIO-FFD21E?style=for-the-badge" alt="HF Organization"></a>
+      <a href="https://github.com/M-TAQI-STUDIO"><img src="https://img.shields.io/badge/👑_GITHUB-M.TAQI--STUDIO-FFD21E?style=for-the-badge" alt="GITHUB Organization"></a>
+      <a href="https://m-taqi-studio.oneapp.dev/"><img src="https://img.shields.io/badge/🤗_ONEAPP-M.TAQI--STUDIO-FFD21E?style=for-the-badge" alt="ONEAPP Organization"></a>
+      <a href="https://m.ryooo.duckdns.org/@M.TAQI-STUDIO"><img src="https://img.shields.io/badge/🤗_M.STUDIO-M.TAQI--STUDIO-FFD21E?style=for-the-badge" alt="M.STUDIO Organization"></a>
       <a href="https://m-taqi-studio-web.static.hf.space"><img src="https://img.shields.io/badge/%F0%9F%8C%90_MUHAMMAD_TAQI_Website-Visit_Now-0078D4?style=for-the-badge" alt="MUHAMMAD TAQI Website"></a>
       <a href="https://avelia.oneapp.dev/"><img src="https://img.shields.io/badge/🌟_Main_Project-AVELIA-ff9d00?style=for-the-badge" alt="AVELIA"></a>
       <a href="https://m.taqi-studio.duckdns.org/"><img src="https://img.shields.io/badge/🌐_Studio_Website-Visit_Now-0078D4?style=for-the-badge" alt="Studio Website"></a>
