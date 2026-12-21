@@ -40,7 +40,7 @@ window.MSTORE = (function () {
   }
 
   /* ============================================================
-     NEW — Minimal channel page helpers
+     Channel page helpers
      ============================================================ */
 
   /* Escape a string so it is safe inside HTML text / attributes. */
@@ -53,19 +53,8 @@ window.MSTORE = (function () {
       .replace(/'/g, '&#39;');
   }
 
-  /* Returns the bare channel document as a string — literally:
-
-       <!DOCTYPE html>
-       <html>
-         <head>
-           <title>M.TAQI-STUDIO</title>
-         </head>
-         <body>
-           <script src="USER SCRIPT URL.js"></script>
-         </body>
-       </html>
-
-     Useful for iframes / window.open() / srcdoc. */
+  /* Returns the bare channel document as a string. Useful for
+     iframes / window.open() / srcdoc. */
   function buildChannelHTML(scriptUrl, title) {
     const t = escapeHTML(title || 'M.STORE');
     const u = escapeHTML(scriptUrl);
@@ -76,15 +65,34 @@ window.MSTORE = (function () {
       '    <title>' + t + '</title>\n' +
       '  </head>\n' +
       '  <body>\n' +
+      '    <h1 class="mstore-heading" id="mstore-heading">' + t + '</h1>\n' +
       '    <script src="' + u + '"><\/script>\n' +
       '  </body>\n' +
       '</html>'
     );
   }
 
-  /* Wipe the current page down to that same bare document and load
-     ONLY the given user script into <body>. Returns a Promise that
-     resolves with the injected <script> element. */
+  /* Wipe the current page down to the bare document and load ONLY
+     the given user script into <body>.
+
+       Bare document shape (after this runs):
+
+         <!DOCTYPE html>
+         <html>
+           <head>
+             <title>M.TAQI-STUDIO</title>
+           </head>
+           <body>
+             <h1 class="mstore-heading" id="mstore-heading">M.TAQI-STUDIO</h1>
+             <script src="USER SCRIPT URL.js"></script>
+           </body>
+         </html>
+
+     The <h1> is the "bhare letters" — visible channel name text.
+     Scripts can remove it with:
+       document.getElementById('mstore-heading')?.remove();
+
+     Returns a Promise that resolves with the injected <script> element. */
   function injectScript(scriptUrl, options) {
     const opts = options || {};
 
@@ -106,6 +114,8 @@ window.MSTORE = (function () {
       /* ---- 2. Do the injection once <body> exists ---- */
       const run = function () {
 
+        const title = opts.title || 'M.STORE';
+
         /* 2a. Empty <head> and <body> — nothing survives */
         while (document.head && document.head.firstChild) {
           document.head.removeChild(document.head.firstChild);
@@ -115,9 +125,29 @@ window.MSTORE = (function () {
         }
 
         /* 2b. Set title */
-        document.title = opts.title || 'M.STORE';
+        document.title = title;
 
-        /* 2c. Inject the one and only script */
+        /* 2c. Add visible heading ("bhare letters") */
+        if (opts.heading !== false) {
+          const heading = document.createElement('h1');
+          heading.id = 'mstore-heading';
+          heading.className = 'mstore-heading';
+          heading.textContent = title;
+          heading.style.cssText = [
+            'margin: 0',
+            'padding: 24px 16px',
+            'font-family: "Space Grotesk", system-ui, -apple-system, sans-serif',
+            'font-size: clamp(1.3rem, 4vw, 1.75rem)',
+            'font-weight: 700',
+            'letter-spacing: -0.02em',
+            'line-height: 1.2',
+            'text-align: center',
+            'color: inherit'
+          ].join(';');
+          document.body.appendChild(heading);
+        }
+
+        /* 2d. Inject the one and only script */
         const script = document.createElement('script');
         if (opts.module) script.type = 'module';
         script.src = url.href;
