@@ -39,5 +39,122 @@ window.MSTORE = (function () {
     return results.filter(Boolean).sort((a, b) => a.index - b.index);
   }
 
-  return { BASE, loadAllChannelPages };
+  /* ============================================================
+     NEW — Minimal channel page helpers
+     ============================================================ */
+
+  /* Escape a string so it is safe inside HTML text / attributes. */
+  function escapeHTML(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /* Returns the bare channel document as a string — literally:
+
+       <!DOCTYPE html>
+       <html>
+         <head>
+           <title>M.TAQI-STUDIO</title>
+         </head>
+         <body>
+           <script src="USER SCRIPT URL.js"></script>
+         </body>
+       </html>
+
+     Useful for iframes / window.open() / srcdoc. */
+  function buildChannelHTML(scriptUrl, title) {
+    const t = escapeHTML(title || 'M.STORE');
+    const u = escapeHTML(scriptUrl);
+    return (
+      '<!DOCTYPE html>\n' +
+      '<html>\n' +
+      '  <head>\n' +
+      '    <title>' + t + '</title>\n' +
+      '  </head>\n' +
+      '  <body>\n' +
+      '    <script src="' + u + '"><\/script>\n' +
+      '  </body>\n' +
+      '</html>'
+    );
+  }
+
+  /* Wipe the current page down to that same bare document and load
+     ONLY the given user script into <body>. Returns a Promise that
+     resolves with the injected <script> element. */
+  function injectScript(scriptUrl, options) {
+    const opts = options || {};
+
+    return new Promise(function (resolve, reject) {
+
+      /* ---- 1. Validate: absolute HTTPS URL only ---- */
+      let url;
+      try {
+        url = new URL(String(scriptUrl), location.href);
+      } catch (_) {
+        reject(new Error('Invalid script URL: ' + scriptUrl));
+        return;
+      }
+      if (url.protocol !== 'https:') {
+        reject(new Error('Script URL must use HTTPS: ' + url.href));
+        return;
+      }
+
+      /* ---- 2. Do the injection once <body> exists ---- */
+      const run = function () {
+
+        /* 2a. Empty <head> and <body> — nothing survives */
+        while (document.head && document.head.firstChild) {
+          document.head.removeChild(document.head.firstChild);
+        }
+        while (document.body && document.body.firstChild) {
+          document.body.removeChild(document.body.firstChild);
+        }
+
+        /* 2b. Set title */
+        document.title = opts.title || 'M.STORE';
+
+        /* 2c. Inject the one and only script */
+        const script = document.createElement('script');
+        if (opts.module) script.type = 'module';
+        script.src = url.href;
+
+        let settled = false;
+        const timer = setTimeout(function () {
+          if (settled) return;
+          settled = true;
+          const err = new Error('Script load timed out: ' + url.href);
+          if (typeof opts.onError === 'function') opts.onError(err);
+          reject(err);
+        }, opts.timeout || 12000);
+
+        script.onload = function () {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          if (typeof opts.onLoad === 'function') opts.onLoad(script);
+          resolve(script);
+        };
+
+        script.onerror = function () {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          const err = new Error('Failed to load script: ' + url.href);
+          if (typeof opts.onError === 'function') opts.onError(err);
+          reject(err);
+        };
+
+        document.body.appendChild(script);
+      };
+
+      if (document.body) run();
+      else document.addEventListener('DOMContentLoaded', run, { once: true });
+    });
+  }
+
+  return { BASE, loadAllChannelPages, buildChannelHTML, injectScript };
 })();
