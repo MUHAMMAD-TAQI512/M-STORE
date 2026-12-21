@@ -1,117 +1,186 @@
 /* ============================================================
-   M.STUDIO — Shared utilities (loader)
-   Loaded by index.html and 404.html
+   M.STORE — Universal @username Loader
+   Version: 1.0
+   Loaded by 404.html (or via rewrites for any /@username route)
+   
+   URL format: sa.ryooo.duckdns.org/@username
+   Reads: /channels.json
+   Loads: user's .js script from GitHub (via jsDelivr)
    ============================================================ */
-window.MSTORE = (function () {
+(function () {
   'use strict';
 
-  /* Detect base path from this script's own URL */
-  const BASE = (function () {
-    const scripts = document.querySelectorAll('script[src]');
-    for (const s of scripts) {
-      const m = s.src.match(/^(.*\/)loader\.js(?:\?.*)?$/);
-      if (m) return m[1];
-    }
-    return location.origin + '/';
-  })();
+  /* ---------- 1. Extract @username from URL ---------- */
+  const path = window.location.pathname;
+  const match = path.match(/^\/@([^\/]+)/);
+  const queryUsername = new URLSearchParams(window.location.search).get('user');
+  const username = match
+    ? decodeURIComponent(match[1]).toLowerCase()
+    : queryUsername
+      ? queryUsername.toLowerCase()
+      : null;
 
-  /* Escape HTML special chars */
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+  /* ---------- 2. Cache DOM elements ---------- */
+  const loader = document.getElementById('channel-loader');
+  const loaderText = document.getElementById('loader-text');
+  const errorEl = document.getElementById('channel-error');
+  const errorTitle = document.getElementById('error-title');
+  const errorMsg = document.getElementById('error-msg');
+  const infoEl = document.getElementById('channel-info');
+
+  /* ---------- 3. Helper: hide loader ---------- */
+  function hideLoader() {
+    if (!loader) return;
+    loader.classList.add('hide');
+    setTimeout(() => {
+      if (loader.parentNode) loader.remove();
+    }, 400);
   }
 
-  /* Load data.json, data1.json, data2.json ... up to MAX_FILES.
-     Each file: { "username": "https://script-url" } */
-  async function loadAllDataFiles() {
-    const MAX_FILES = 10;
-    const promises = [];
-
-    for (let i = 0; i < MAX_FILES; i++) {
-      const dataFile = i === 0 ? 'data.json' : `data${i}.json`;
-
-      promises.push(
-        fetch(BASE + dataFile, { cache: 'no-store' })
-          .then(r => (r.ok ? r.json() : null))
-          .then(data => (data && typeof data === 'object' ? { index: i, data, dataFile } : null))
-          .catch(() => null)
-      );
+  /* ---------- 4. Helper: show error ---------- */
+  function showError(title, msg) {
+    hideLoader();
+    if (!errorEl) {
+      console.error('[M.STORE]', title, '-', msg);
+      return;
     }
-
-    const results = await Promise.all(promises);
-    return results.filter(Boolean).sort((a, b) => a.index - b.index);
+    if (errorTitle) errorTitle.textContent = title;
+    if (errorMsg) errorMsg.textContent = msg;
+    errorEl.classList.add('show');
   }
 
-  /* Flatten all data files into a single array of channels.
-     Each entry: { username, displayName, scriptUrl, dataFile, index } */
-  async function loadAllChannels() {
-    const files = await loadAllDataFiles();
-    const channels = [];
+  /* ---------- 5. No @username in URL — generic 404 ---------- */
+  if (!username) {
+    showError('Page not found', 'The page you are looking for does not exist.');
+    return;
+  }
 
-    for (const file of files) {
-      for (const [rawKey, scriptUrl] of Object.entries(file.data)) {
-        if (typeof scriptUrl !== 'string' || !scriptUrl) continue;
-        const raw = rawKey.trim();
-        if (!raw) continue;
+  /* ---------- 6. Timeout safety (12s) ---------- */
+  const timeout = setTimeout(() => {
+    showError(
+      'Taking too long',
+      'The channel is loading slowly or is unavailable. Please try again.'
+    );
+  }, 12000);
 
-        const username    = raw.toLowerCase();
-        const displayName = raw.charAt(0).toUpperCase() + raw.slice(1);
-
-        channels.push({
-          username,
-          displayName,
-          scriptUrl,
-          dataFile: file.dataFile,
-          index: file.index
-        });
+  /* ---------- 7. Fetch channel registry ---------- */
+  fetch('/channels.json', { cache: 'no-store' })
+    .then((res) => {
+      if (!res.ok) {
+        throw new Error('Could not load channel list (HTTP ' + res.status + ')');
       }
-    }
+      return res.json();
+    })
+    .then((data) => {
+      /* ----- 7a. Find the channel ----- */
+      const channel = data[username];
+      if (!channel) {
+        clearTimeout(timeout);
+        showError(
+          'Channel not found',
+          '@' + username + ' is not listed on M.STORE.'
+        );
+        return;
+      }
 
-    return channels;
-  }
+      /* ----- 7b. Check expiry ----- */
+      if (channel.expires) {
+        const exp = new Date(channel.expires + 'T23:59:59');
+        if (exp < new Date()) {
+          clearTimeout(timeout);
+          showError(
+            'Subscription expired',
+            '@' + username + "'s listing has expired. Owner needs to renew (PKR " +
+              (channel.listFee || 1000) + '/month).'
+          );
+          return;
+        }
+      }
 
-  /* Build a channel card <a> element from a channel object. */
-  function createChannelCard(channel, idx) {
-    const altNum     = idx % 6;
-    const altClass   = altNum === 0 ? '' : 'alt' + altNum;
-    const coverClass = 'channel-cover'  + (altClass ? ' ' + altClass : '');
-    const avatarClass= 'channel-avatar' + (altClass ? ' ' + altClass : '');
-    const initial    = channel.displayName.charAt(0).toUpperCase();
+      /* ----- 7c. Update page title ----- */
+      document.title = (channel.name || username) + ' — M.STORE';
 
-    const a = document.createElement('a');
-    a.href = '/@' + encodeURIComponent(channel.username);
-    a.className = 'channel-card';
-    a.dataset.username = channel.username;
-    a.dataset.name     = channel.displayName;
+      /* ----- 7d. Update channel info pill (top right) ----- */
+      if (infoEl) {
+        const avatarEl = document.getElementById('ch-avatar');
+        const nameEl = document.getElementById('ch-name');
+        const handleEl = document.getElementById('ch-handle');
+        if (avatarEl) avatarEl.textContent = channel.avatar || username[0].toUpperCase();
+        if (nameEl) nameEl.textContent = channel.name || username;
+        if (handleEl) handleEl.textContent = '@' + username;
+        infoEl.style.display = 'inline-flex';
+      }
 
-    a.innerHTML = `
-      <div class="${coverClass}">
-        <div class="${avatarClass}">${escapeHtml(initial)}</div>
-      </div>
-      <div class="channel-body">
-        <div class="channel-name">
-          ${escapeHtml(channel.displayName)}
-          <span class="channel-verified" title="Verified">✓</span>
-        </div>
-        <div class="channel-handle">@${escapeHtml(channel.username)}</div>
-        <div class="channel-desc">Tap to view this channel on M.STUDIO.</div>
-        <div class="channel-tags">
-          <span class="channel-tag">Verified</span>
-          <span class="channel-tag">Premium</span>
-        </div>
-      </div>
-      <div class="channel-foot">
-        <span>View Channel</span>
-        <span class="arrow">→</span>
-      </div>
-    `;
+      /* ----- 7e. Check script URL exists ----- */
+      if (!channel.script) {
+        clearTimeout(timeout);
+        showError(
+          'No script configured',
+          'This channel has no script URL set. Contact the owner.'
+        );
+        return;
+      }
 
-    return a;
-  }
+      /* ----- 7f. Update loader text ----- */
+      if (loaderText) {
+        loaderText.textContent = 'Loading ' + (channel.name || '@' + username) + '...';
+      }
 
-  return { BASE, loadAllDataFiles, loadAllChannels, createChannelCard, escapeHtml };
+      /* ----- 7f-bis. Validate HTTPS script URL ----- */
+      const scriptUrl = String(channel.script);
+      let parsedScriptUrl;
+      try {
+        parsedScriptUrl = new URL(scriptUrl);
+      } catch (_) {
+        parsedScriptUrl = null;
+      }
+
+      if (!parsedScriptUrl || parsedScriptUrl.protocol !== 'https:') {
+        clearTimeout(timeout);
+        showError(
+          'Invalid script URL',
+          'The channel script must use a valid HTTPS URL. Contact the owner.'
+        );
+        return;
+      }
+
+      /* ----- 7g. Load user's script ----- */
+      const script = document.createElement('script');
+      script.setAttribute('defer', '');
+      script.src = parsedScriptUrl.href;
+      if (channel.module) script.type = 'module';
+      
+
+      script.onload = () => {
+        clearTimeout(timeout);
+        hideLoader();
+        console.log('[M.STORE] @' + username + ' loaded from', scriptUrl);
+      };
+
+      script.onerror = () => {
+        clearTimeout(timeout);
+        showError(
+          'Failed to load channel',
+          'The channel script could not be loaded. Owner may have removed it or there is a network issue.'
+        );
+      };
+
+      document.body.appendChild(script);
+    })
+    .catch((err) => {
+      clearTimeout(timeout);
+      console.error('[M.STORE] Load error:', err);
+      showError(
+        'Network error',
+        'Could not fetch channel data. Please check your connection and try again.'
+      );
+    });
+
+  /* ---------- 8. Public API for channel scripts ---------- */
+  window.MSTORE = {
+    username: username,
+    hideLoader: hideLoader,
+    showError: showError,
+    root: () => document.getElementById('channel-root')
+  };
 })();
