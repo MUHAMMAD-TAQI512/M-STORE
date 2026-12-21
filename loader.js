@@ -1,24 +1,35 @@
 /* ============================================================
    M.STORE — Universal @username Loader
-   Version: 1.1
-   Loaded by 404.html (or via rewrites for any /@username route)
-
-   URL format: sa.ryooo.duckdns.org/@username
-   Reads: /channels.json
-   Loads: user's .js script (HTTPS) — page is wiped to a bare
-          document, only the user script + heading remain.
+   Version: 1.2
+   Case-insensitive @username matching
    ============================================================ */
 (function () {
   'use strict';
 
-  /* ---------- 1. Extract @username from URL ---------- */
+  /* ---------- 0. Case-insensitive channel lookup ---------- */
+  function findChannel(data, username) {
+    if (!data || typeof data !== 'object') return null;
+
+    if (Object.prototype.hasOwnProperty.call(data, username)) {
+      return { key: username, value: data[username] };
+    }
+    const target = username.toLowerCase();
+    for (const key of Object.keys(data)) {
+      if (key.toLowerCase() === target) {
+        return { key: key, value: data[key] };
+      }
+    }
+    return null;
+  }
+
+  /* ---------- 1. Extract @username from URL (preserve original case) ---------- */
   const path = window.location.pathname;
   const match = path.match(/^\/@([^\/]+)/);
   const queryUsername = new URLSearchParams(window.location.search).get('user');
   const username = match
-    ? decodeURIComponent(match[1]).toLowerCase()
+    ? decodeURIComponent(match[1]).trim()
     : queryUsername
-      ? queryUsername.toLowerCase()
+      ? queryUsername.trim()
       : null;
 
   /* ---------- 2. Cache DOM elements ---------- */
@@ -29,7 +40,7 @@
   const errorMsg = document.getElementById('error-msg');
   const infoEl = document.getElementById('channel-info');
 
-  /* ---------- 3. Helper: hide loader ---------- */
+  /* ---------- 3. Hide loader ---------- */
   function hideLoader() {
     if (!loader) return;
     loader.classList.add('hide');
@@ -38,7 +49,7 @@
     }, 400);
   }
 
-  /* ---------- 4. Helper: show error ---------- */
+  /* ---------- 4. Show error ---------- */
   function showError(title, msg) {
     hideLoader();
     if (!errorEl) {
@@ -50,21 +61,19 @@
     errorEl.classList.add('show');
   }
 
-  /* ---------- 5. No @username in URL — generic 404 ---------- */
+  /* ---------- 5. No @username ---------- */
   if (!username) {
     showError('Page not found', 'The page you are looking for does not exist.');
     return;
   }
 
-  /* ---------- 6. Ensure shared.js (MSTORE.injectScript) is loaded ---------- */
+  /* ---------- 6. Ensure shared.js is loaded ---------- */
   function ensureShared() {
     return new Promise(function (resolve, reject) {
       if (window.MSTORE && typeof window.MSTORE.injectScript === 'function') {
         resolve(window.MSTORE);
         return;
       }
-      /* Resolve base from loader.js's own URL so it works on
-         root AND project-page deployments. */
       const scripts = document.querySelectorAll('script[src]');
       let base = location.origin + '/';
       for (const s of scripts) {
@@ -87,7 +96,7 @@
     });
   }
 
-  /* ---------- 7. Timeout safety (12s) ---------- */
+  /* ---------- 7. Timeout safety ---------- */
   const timeout = setTimeout(() => {
     showError(
       'Taking too long',
@@ -104,9 +113,9 @@
       return res.json();
     })
     .then((data) => {
-      /* ----- 8a. Find the channel ----- */
-      const channelData = data[username];
-      if (!channelData) {
+      /* ----- 8a. Find the channel (case-insensitive) ----- */
+      const found = findChannel(data, username);
+      if (!found) {
         clearTimeout(timeout);
         showError(
           'Channel not found',
@@ -114,9 +123,12 @@
         );
         return;
       }
+
+      const channelKey = found.key;
+      const channelData = found.value;
       const channel = typeof channelData === 'string'
         ? { script: channelData }
-        : channelData;
+        : (channelData || {});
 
       /* ----- 8b. Check expiry ----- */
       if (channel.expires) {
@@ -125,73 +137,61 @@
           clearTimeout(timeout);
           showError(
             'Subscription expired',
-            '@' + username + "'s listing has expired. Owner needs to renew (PKR " +
+            '@' + channelKey + "'s listing has expired. Owner needs to renew (PKR " +
               (channel.listFee || 1000) + '/month).'
           );
           return;
         }
       }
 
-      /* ----- 8c. Update page title ----- */
-      document.title = (channel.name || username) + ' — M.STORE';
+      /* ----- 8c. Title + info pill (use original key's display name) ----- */
+      document.title = (channel.name || channelKey) + ' — M.STORE';
 
-      /* ----- 8d. Update channel info pill (top right) ----- */
       if (infoEl) {
         const avatarEl = document.getElementById('ch-avatar');
         const nameEl = document.getElementById('ch-name');
         const handleEl = document.getElementById('ch-handle');
-        if (avatarEl) avatarEl.textContent = channel.avatar || username[0].toUpperCase();
-        if (nameEl) nameEl.textContent = channel.name || username;
-        if (handleEl) handleEl.textContent = '@' + username;
+        if (avatarEl) avatarEl.textContent = channel.avatar || channelKey[0].toUpperCase();
+        if (nameEl) nameEl.textContent = channel.name || channelKey;
+        if (handleEl) handleEl.textContent = '@' + channelKey;
         infoEl.style.display = 'inline-flex';
       }
 
-      /* ----- 8e. Check script URL exists ----- */
+      /* ----- 8d. Validate script URL ----- */
       if (!channel.script) {
         clearTimeout(timeout);
-        showError(
-          'No script configured',
-          'This channel has no script URL set. Contact the owner.'
-        );
+        showError('No script configured', 'This channel has no script URL set. Contact the owner.');
         return;
       }
 
-      /* ----- 8f. Update loader text ----- */
-      if (loaderText) {
-        loaderText.textContent = 'Loading ' + (channel.name || '@' + username) + '...';
-      }
-
-      /* ----- 8g. Validate HTTPS script URL ----- */
       const scriptUrl = String(channel.script);
       let parsedScriptUrl;
-      try {
-        parsedScriptUrl = new URL(scriptUrl);
-      } catch (_) {
-        parsedScriptUrl = null;
-      }
+      try { parsedScriptUrl = new URL(scriptUrl); }
+      catch (_) { parsedScriptUrl = null; }
 
       if (!parsedScriptUrl || parsedScriptUrl.protocol !== 'https:') {
         clearTimeout(timeout);
-        showError(
-          'Invalid script URL',
-          'The channel script must use a valid HTTPS URL. Contact the owner.'
-        );
+        showError('Invalid script URL', 'The channel script must use a valid HTTPS URL. Contact the owner.');
         return;
       }
 
-      /* ----- 8h. Hand off to MSTORE.injectScript() ----- */
+      /* ----- 8e. Loader text ----- */
+      if (loaderText) {
+        loaderText.textContent = 'Loading ' + (channel.name || '@' + channelKey) + '...';
+      }
+
+      /* ----- 8f. Hand off to MSTORE.injectScript() ----- */
       clearTimeout(timeout);
 
       ensureShared().then(function (MSTORE) {
         return MSTORE.injectScript(parsedScriptUrl.href, {
-          title:  channel.name || username,   // e.g. "M.TAQI-STUDIO"
+          title:  channel.name || channelKey,
           module: !!channel.module,
           timeout: 12000
         });
       }).then(function () {
-        console.log('[M.STORE] @' + username + ' loaded from', parsedScriptUrl.href);
+        console.log('[M.STORE] @' + channelKey + ' loaded from', parsedScriptUrl.href);
       }).catch(function (err) {
-        /* Page is already wiped by this point — log only. */
         console.error('[M.STORE] Channel failed to load:', err.message);
       });
     })
