@@ -6,50 +6,33 @@
 <meta name="robots" content="noindex">
 <title>Loading channel... — M.STORE</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;background:#06060b;color:#eceaf6;font-family:'Space Grotesk',system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#06060b;color:#eceaf6;font-family:'Space Grotesk',system-ui,sans-serif}
 
-#channel-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#06060b;transition:opacity .4s}
-#channel-loader.hide{opacity:0;pointer-events:none}
-.spinner{width:44px;height:44px;border:3px solid rgba(255,255,255,.1);border-top-color:#00e0ff;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 18px}
-@keyframes spin{to{transform:rotate(360deg)}}
-#loader-text{color:#9a97b5;font-size:.9rem;text-align:center}
+  #loader{position:fixed;inset:0;display:grid;place-items:center;background:#06060b;transition:opacity .4s}
+  #loader.hide{opacity:0;pointer-events:none}
+  .spinner{width:44px;height:44px;border:3px solid rgba(255,255,255,.1);border-top-color:#00e0ff;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 18px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #loader-text{color:#9a97b5;font-size:.9rem;text-align:center}
 
-#back-btn{position:fixed;top:16px;left:16px;z-index:1000;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:100px;background:rgba(6,6,11,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);color:#eceaf6;font-weight:600;font-size:.85rem;text-decoration:none;transition:transform .2s,border-color .2s;font-family:inherit}
-#back-btn:hover{transform:translateY(-2px);border-color:rgba(0,224,255,.5)}
-#back-btn .arrow{color:#00e0ff;font-size:1rem;line-height:1}
-
-#channel-info{position:fixed;top:16px;right:16px;z-index:1000;display:none;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:100px;background:rgba(6,6,11,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);font-size:.82rem}
-#channel-info .avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:linear-gradient(135deg,#00e0ff,#a855f7);color:#05050a}
-#channel-info .name{font-weight:600}
-#channel-info .handle{color:#00e0ff;font-size:.75rem;font-family:'Inter',sans-serif}
-
-#channel-root{position:fixed;inset:0;z-index:1;overflow:auto}
-
-#channel-error{position:fixed;inset:0;z-index:9998;display:none;place-items:center;background:#06060b;padding:20px}
-#channel-error.show{display:grid}
-#channel-error .box{max-width:420px;padding:32px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);text-align:center}
-#channel-error h2{font-size:1.3rem;margin-bottom:10px;color:#ff2d75}
-#channel-error p{color:#9a97b5;font-size:.9rem;line-height:1.6;font-family:'Inter',sans-serif}
-#channel-error a{color:#00e0ff;text-decoration:none;font-weight:600;display:inline-block;margin-top:16px}
-
-@media(max-width:520px){
-  #channel-info .handle{display:none}
-  #back-btn{padding:8px 14px;font-size:.8rem}
-  #channel-info{padding:6px 12px 6px 6px}
-}
+  #error{position:fixed;inset:0;display:none;place-items:center;background:#06060b;padding:20px;z-index:100}
+  #error.show{display:grid}
+  #error .box{max-width:420px;padding:32px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);text-align:center}
+  #error h2{font-size:1.3rem;margin-bottom:10px;color:#ff2d75}
+  #error p{color:#9a97b5;font-size:.9rem;line-height:1.6;font-family:'Inter',sans-serif}
+  #error a{color:#00e0ff;text-decoration:none;font-weight:600;display:inline-block;margin-top:16px}
 </style>
 </head>
 <body>
 
-<div id="channel-loader">
+<div id="loader">
   <div>
     <div class="spinner"></div>
     <div id="loader-text">Loading channel...</div>
   </div>
 </div>
 
-<div id="channel-error">
+<div id="error">
   <div class="box">
     <h2 id="error-title">Channel not found</h2>
     <p id="error-msg">This channel doesn't exist or has been removed.</p>
@@ -57,20 +40,124 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06060b;color:#eceaf
   </div>
 </div>
 
-<a href="/index.html" id="back-btn">
-  <span class="arrow">←</span> M.STORE
-</a>
+<script src="/shared.js"></script>
+<script>
+(function () {
+  'use strict';
 
-<div id="channel-info">
-  <div class="avatar" id="ch-avatar">?</div>
-  <div>
-    <div class="name" id="ch-name">Channel</div>
-    <div class="handle" id="ch-handle">@username</div>
-  </div>
-</div>
+  const loader     = document.getElementById('loader');
+  const loaderText = document.getElementById('loader-text');
+  const errorEl    = document.getElementById('error');
+  const errorTitle = document.getElementById('error-title');
+  const errorMsg   = document.getElementById('error-msg');
 
-<div id="channel-root"></div>
+  /* ---- 1. Hide loader ---- */
+  function hideLoader() {
+    if (!loader) return;
+    loader.classList.add('hide');
+    setTimeout(() => { if (loader.parentNode) loader.remove(); }, 400);
+  }
 
-<script src="/loader.js"></script>
+  /* ---- 2. Show error ---- */
+  function showError(title, msg) {
+    hideLoader();
+    if (errorTitle) errorTitle.textContent = title;
+    if (errorMsg)   errorMsg.textContent   = msg;
+    if (errorEl)    errorEl.classList.add('show');
+  }
+
+  /* ---- 3. Parse ?user=username ---- */
+  const params   = new URLSearchParams(window.location.search);
+  const username = (params.get('user') || '').trim().toLowerCase();
+
+  if (!username) {
+    showError('No channel specified', 'The URL does not contain a channel username.');
+    return;
+  }
+
+  /* ---- 4. Timeout safety ---- */
+  const timeout = setTimeout(() => {
+    showError(
+      'Taking too long',
+      'The channel is loading slowly or is unavailable. Please try again.'
+    );
+  }, 12000);
+
+  /* ---- 5. Fetch channel registry ---- */
+  fetch('/channels.json', { cache: 'no-store' })
+    .then(res => {
+      if (!res.ok) throw new Error('Could not load channel list (HTTP ' + res.status + ')');
+      return res.json();
+    })
+    .then(data => {
+      const channelData = data[username];
+      if (!channelData) {
+        clearTimeout(timeout);
+        showError('Channel not found', '@' + username + ' is not listed on M.STORE.');
+        return;
+      }
+
+      const channel = typeof channelData === 'string'
+        ? { script: channelData }
+        : channelData;
+
+      /* ---- 5a. Check expiry ---- */
+      if (channel.expires) {
+        const exp = new Date(channel.expires + 'T23:59:59');
+        if (exp < new Date()) {
+          clearTimeout(timeout);
+          showError(
+            'Subscription expired',
+            '@' + username + "'s listing has expired. Owner needs to renew (PKR " +
+              (channel.listFee || 1000) + '/month).'
+          );
+          return;
+        }
+      }
+
+      /* ---- 5b. Validate script URL ---- */
+      if (!channel.script) {
+        clearTimeout(timeout);
+        showError('No script configured', 'This channel has no script URL set. Contact the owner.');
+        return;
+      }
+
+      let parsedScriptUrl;
+      try { parsedScriptUrl = new URL(String(channel.script)); }
+      catch (_) { parsedScriptUrl = null; }
+
+      if (!parsedScriptUrl || parsedScriptUrl.protocol !== 'https:') {
+        clearTimeout(timeout);
+        showError('Invalid script URL', 'The channel script must use a valid HTTPS URL. Contact the owner.');
+        return;
+      }
+
+      /* ---- 5c. Update loader text ---- */
+      if (loaderText) {
+        loaderText.textContent = 'Loading ' + (channel.name || '@' + username) + '...';
+      }
+
+      /* ---- 5d. Hand off to shared.js — page will be wiped and ONLY
+                   the user script will load into a bare document ---- */
+      clearTimeout(timeout);
+
+      window.MSTORE.injectScript(parsedScriptUrl.href, {
+        title:  (channel.name || username) + ' — M.STORE',
+        module: !!channel.module,
+        timeout: 12000
+      }).then(() => {
+        console.log('[M.STORE] @' + username + ' loaded from', parsedScriptUrl.href);
+      }).catch(err => {
+        /* Page is wiped by this point — log only */
+        console.error('[M.STORE] Channel failed to load:', err.message);
+      });
+    })
+    .catch(err => {
+      clearTimeout(timeout);
+      console.error('[M.STORE] Load error:', err);
+      showError('Network error', 'Could not fetch channel data. Please check your connection and try again.');
+    });
+})();
+</script>
 </body>
 </html>
