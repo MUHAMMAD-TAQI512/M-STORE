@@ -94,22 +94,32 @@
           return;
         }
 
-        entries.forEach(([username, channel]) => {
+        entries.forEach(([username, channelData]) => {
+          const channel = typeof channelData === 'string'
+            ? { script: channelData }
+            : (channelData || {});
+          const displayName = channel.name || username;
           const card = document.createElement('article');
           card.className = 'channel-card';
 
           const title = document.createElement('h3');
-          title.textContent = channel.name || username;
+          title.textContent = displayName;
 
           const description = document.createElement('p');
           description.textContent = channel.desc || 'Explore this member channel.';
 
           const link = document.createElement('a');
           link.className = 'button';
-          link.href = '/channels.html?user=' + encodeURIComponent(username);
+          link.href = 'channels.html?user=' + encodeURIComponent(username);
           link.textContent = 'Visit channel';
-          link.setAttribute('aria-label', 'Visit ' + (channel.name || username));
+          link.setAttribute('aria-label', 'Visit ' + displayName);
 
+          if (!channel.script) {
+            link.setAttribute('aria-disabled', 'true');
+            link.textContent = 'Channel unavailable';
+            link.removeAttribute('href');
+          }
+  
           card.append(title, description, link);
           channelGrid.appendChild(card);
         });
