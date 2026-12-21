@@ -1,11 +1,12 @@
 /* ============================================================
    M.STORE — Universal @username Loader
-   Version: 1.0
+   Version: 1.1
    Loaded by 404.html (or via rewrites for any /@username route)
-   
+
    URL format: sa.ryooo.duckdns.org/@username
    Reads: /channels.json
-   Loads: user's .js script from GitHub (via jsDelivr)
+   Loads: user's .js script (HTTPS) — page is wiped to a bare
+          document, only the user script + heading remain.
    ============================================================ */
 (function () {
   'use strict';
@@ -55,7 +56,38 @@
     return;
   }
 
-  /* ---------- 6. Timeout safety (12s) ---------- */
+  /* ---------- 6. Ensure shared.js (MSTORE.injectScript) is loaded ---------- */
+  function ensureShared() {
+    return new Promise(function (resolve, reject) {
+      if (window.MSTORE && typeof window.MSTORE.injectScript === 'function') {
+        resolve(window.MSTORE);
+        return;
+      }
+      /* Resolve base from loader.js's own URL so it works on
+         root AND project-page deployments. */
+      const scripts = document.querySelectorAll('script[src]');
+      let base = location.origin + '/';
+      for (const s of scripts) {
+        const m = s.src.match(/^(.*\/)loader\.js(?:\?.*)?$/);
+        if (m) { base = m[1]; break; }
+      }
+      const tag = document.createElement('script');
+      tag.src = base + 'shared.js';
+      tag.onload = function () {
+        if (window.MSTORE && typeof window.MSTORE.injectScript === 'function') {
+          resolve(window.MSTORE);
+        } else {
+          reject(new Error('shared.js loaded but MSTORE.injectScript is missing'));
+        }
+      };
+      tag.onerror = function () {
+        reject(new Error('Failed to load ' + tag.src));
+      };
+      document.head.appendChild(tag);
+    });
+  }
+
+  /* ---------- 7. Timeout safety (12s) ---------- */
   const timeout = setTimeout(() => {
     showError(
       'Taking too long',
@@ -63,7 +95,7 @@
     );
   }, 12000);
 
-  /* ---------- 7. Fetch channel registry ---------- */
+  /* ---------- 8. Fetch channel registry ---------- */
   fetch('/channels.json', { cache: 'no-store' })
     .then((res) => {
       if (!res.ok) {
@@ -72,7 +104,7 @@
       return res.json();
     })
     .then((data) => {
-      /* ----- 7a. Find the channel ----- */
+      /* ----- 8a. Find the channel ----- */
       const channelData = data[username];
       if (!channelData) {
         clearTimeout(timeout);
@@ -86,7 +118,7 @@
         ? { script: channelData }
         : channelData;
 
-      /* ----- 7b. Check expiry ----- */
+      /* ----- 8b. Check expiry ----- */
       if (channel.expires) {
         const exp = new Date(channel.expires + 'T23:59:59');
         if (exp < new Date()) {
@@ -100,10 +132,10 @@
         }
       }
 
-      /* ----- 7c. Update page title ----- */
+      /* ----- 8c. Update page title ----- */
       document.title = (channel.name || username) + ' — M.STORE';
 
-      /* ----- 7d. Update channel info pill (top right) ----- */
+      /* ----- 8d. Update channel info pill (top right) ----- */
       if (infoEl) {
         const avatarEl = document.getElementById('ch-avatar');
         const nameEl = document.getElementById('ch-name');
@@ -114,7 +146,7 @@
         infoEl.style.display = 'inline-flex';
       }
 
-      /* ----- 7e. Check script URL exists ----- */
+      /* ----- 8e. Check script URL exists ----- */
       if (!channel.script) {
         clearTimeout(timeout);
         showError(
@@ -124,12 +156,12 @@
         return;
       }
 
-      /* ----- 7f. Update loader text ----- */
+      /* ----- 8f. Update loader text ----- */
       if (loaderText) {
         loaderText.textContent = 'Loading ' + (channel.name || '@' + username) + '...';
       }
 
-      /* ----- 7f-bis. Validate HTTPS script URL ----- */
+      /* ----- 8g. Validate HTTPS script URL ----- */
       const scriptUrl = String(channel.script);
       let parsedScriptUrl;
       try {
@@ -147,28 +179,21 @@
         return;
       }
 
-      /* ----- 7g. Load user's script ----- */
-      const script = document.createElement('script');
-      script.setAttribute('defer', '');
-      script.src = parsedScriptUrl.href;
-      if (channel.module) script.type = 'module';
-      
+      /* ----- 8h. Hand off to MSTORE.injectScript() ----- */
+      clearTimeout(timeout);
 
-      script.onload = () => {
-        clearTimeout(timeout);
-        hideLoader();
-        console.log('[M.STORE] @' + username + ' loaded from', scriptUrl);
-      };
-
-      script.onerror = () => {
-        clearTimeout(timeout);
-        showError(
-          'Failed to load channel',
-          'The channel script could not be loaded. Owner may have removed it or there is a network issue.'
-        );
-      };
-
-      document.body.appendChild(script);
+      ensureShared().then(function (MSTORE) {
+        return MSTORE.injectScript(parsedScriptUrl.href, {
+          title:  channel.name || username,   // e.g. "M.TAQI-STUDIO"
+          module: !!channel.module,
+          timeout: 12000
+        });
+      }).then(function () {
+        console.log('[M.STORE] @' + username + ' loaded from', parsedScriptUrl.href);
+      }).catch(function (err) {
+        /* Page is already wiped by this point — log only. */
+        console.error('[M.STORE] Channel failed to load:', err.message);
+      });
     })
     .catch((err) => {
       clearTimeout(timeout);
@@ -178,12 +203,4 @@
         'Could not fetch channel data. Please check your connection and try again.'
       );
     });
-
-  /* ---------- 8. Public API for channel scripts ---------- */
-  window.MSTORE = {
-    username: username,
-    hideLoader: hideLoader,
-    showError: showError,
-    root: () => document.getElementById('channel-root')
-  };
 })();
