@@ -51,6 +51,24 @@
   const errorTitle = document.getElementById('error-title');
   const errorMsg   = document.getElementById('error-msg');
 
+  /* ---- 0. Case-insensitive channel lookup ---- */
+  function findChannel(data, username) {
+    if (!data || typeof data !== 'object') return null;
+
+    /* Exact key match first */
+    if (Object.prototype.hasOwnProperty.call(data, username)) {
+      return { key: username, value: data[username] };
+    }
+    /* Case-insensitive fallback */
+    const target = username.toLowerCase();
+    for (const key of Object.keys(data)) {
+      if (key.toLowerCase() === target) {
+        return { key: key, value: data[key] };
+      }
+    }
+    return null;
+  }
+
   /* ---- 1. Hide loader ---- */
   function hideLoader() {
     if (!loader) return;
@@ -66,9 +84,9 @@
     if (errorEl)    errorEl.classList.add('show');
   }
 
-  /* ---- 3. Parse ?user=username ---- */
+  /* ---- 3. Parse ?user=username (preserve case, then lowercase for matching) ---- */
   const params   = new URLSearchParams(window.location.search);
-  const username = (params.get('user') || '').trim().toLowerCase();
+  const username = (params.get('user') || '').trim();
 
   if (!username) {
     showError('No channel specified', 'The URL does not contain a channel username.');
@@ -90,16 +108,18 @@
       return res.json();
     })
     .then(data => {
-      const channelData = data[username];
-      if (!channelData) {
+      const found = findChannel(data, username);
+      if (!found) {
         clearTimeout(timeout);
         showError('Channel not found', '@' + username + ' is not listed on M.STORE.');
         return;
       }
 
+      const channelKey = found.key;
+      const channelData = found.value;
       const channel = typeof channelData === 'string'
         ? { script: channelData }
-        : channelData;
+        : (channelData || {});
 
       /* ---- 5a. Check expiry ---- */
       if (channel.expires) {
@@ -108,7 +128,7 @@
           clearTimeout(timeout);
           showError(
             'Subscription expired',
-            '@' + username + "'s listing has expired. Owner needs to renew (PKR " +
+            '@' + channelKey + "'s listing has expired. Owner needs to renew (PKR " +
               (channel.listFee || 1000) + '/month).'
           );
           return;
@@ -134,19 +154,18 @@
 
       /* ---- 5c. Update loader text ---- */
       if (loaderText) {
-        loaderText.textContent = 'Loading ' + (channel.name || '@' + username) + '...';
+        loaderText.textContent = 'Loading ' + (channel.name || '@' + channelKey) + '...';
       }
 
-      /* ---- 5d. Hand off to shared.js — page is wiped and ONLY
-                   the user script + heading are injected ---- */
+      /* ---- 5d. Hand off to shared.js ---- */
       clearTimeout(timeout);
 
       window.MSTORE.injectScript(parsedScriptUrl.href, {
-        title:  channel.name || username,   // e.g. "M.TAQI-STUDIO"
+        title:  channel.name || channelKey,
         module: !!channel.module,
         timeout: 12000
       }).then(() => {
-        console.log('[M.STORE] @' + username + ' loaded from', parsedScriptUrl.href);
+        console.log('[M.STORE] @' + channelKey + ' loaded from', parsedScriptUrl.href);
       }).catch(err => {
         console.error('[M.STORE] Channel failed to load:', err.message);
       });
