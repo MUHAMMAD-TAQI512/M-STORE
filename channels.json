@@ -1,4 +1,8 @@
 {
+   "m.taqi-studio": {
+    "name": " M.TAQI-STUDIO",
+    "script": "https://cdn.jsdelivr.net/gh/muhammad-taqi512/M-STORE@main/M.T.js"
+  },
   "taqi": {
     "name": "Taqi 3D Studio",
     "script": "https://cdn.jsdelivr.net/gh/muhammad-taqi512/M-STORE@main/taqi.js"
