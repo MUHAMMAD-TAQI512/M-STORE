@@ -1,0 +1,10 @@
+{
+  "taqi": {
+    "name": "Taqi 3D Studio",
+    "script": "https://cdn.jsdelivr.net/gh/muhammad-taqi512/M-STORE@main/taqi.js"
+  },
+  "hasham": {
+    "name": "HASHAM Studio",
+    "script": "https://app-librabry.oneapp.dev/script.js"
+  }
+}
