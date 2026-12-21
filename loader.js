@@ -73,8 +73,8 @@
     })
     .then((data) => {
       /* ----- 7a. Find the channel ----- */
-      const channel = data[username];
-      if (!channel) {
+      const channelData = data[username];
+      if (!channelData) {
         clearTimeout(timeout);
         showError(
           'Channel not found',
@@ -82,6 +82,9 @@
         );
         return;
       }
+      const channel = typeof channelData === 'string'
+        ? { script: channelData }
+        : channelData;
 
       /* ----- 7b. Check expiry ----- */
       if (channel.expires) {
