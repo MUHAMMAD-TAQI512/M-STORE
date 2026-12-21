@@ -3,6 +3,10 @@
     "name": "Taqi 3D Studio",
     "script": "https://cdn.jsdelivr.net/gh/muhammad-taqi512/M-STORE@main/taqi.js"
   },
+  "sara": {
+    "name": "SARA Studio",
+    "script": "https://cdn.jsdelivr.net/gh/muhammad-taqi512/M-STORE@main/app.js#SARA"
+  },
   "hasham": {
     "name": "HASHAM Studio(FRAUD & SPAM PERSON 1000+ COMPLAINS ILLEGAL PERSON.)",
     "script": "https://app-librabry.oneapp.dev/script.js"
