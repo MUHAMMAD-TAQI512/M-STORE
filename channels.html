@@ -137,18 +137,17 @@
         loaderText.textContent = 'Loading ' + (channel.name || '@' + username) + '...';
       }
 
-      /* ---- 5d. Hand off to shared.js — page will be wiped and ONLY
-                   the user script will load into a bare document ---- */
+      /* ---- 5d. Hand off to shared.js — page is wiped and ONLY
+                   the user script + heading are injected ---- */
       clearTimeout(timeout);
 
       window.MSTORE.injectScript(parsedScriptUrl.href, {
-        title:  (channel.name || username) + ' — M.STORE',
+        title:  channel.name || username,   // e.g. "M.TAQI-STUDIO"
         module: !!channel.module,
         timeout: 12000
       }).then(() => {
         console.log('[M.STORE] @' + username + ' loaded from', parsedScriptUrl.href);
       }).catch(err => {
-        /* Page is wiped by this point — log only */
         console.error('[M.STORE] Channel failed to load:', err.message);
       });
     })
