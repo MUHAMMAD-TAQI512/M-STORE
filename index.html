@@ -79,7 +79,7 @@
   </div>
 </footer>
 
-<script src="shared.js"></script>
+<script src="loader.js"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -95,29 +95,26 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
   io.observe(el);
 });
 
-/* Load all channel pages and inject into grid */
+/* Load channels directly from data.json / data1.json / ... */
 (async function () {
   const grid = document.getElementById('channels-grid');
   try {
-    const pages = await MSTORE.loadAllChannelPages();
+    const channels = await MSTORE.loadAllChannels();
 
-    if (!pages.length) {
+    if (!channels.length) {
       grid.innerHTML = '<div class="channels-empty">No channels listed yet. Be the first to join!</div>';
       document.getElementById('stat-count').textContent = '0';
       return;
     }
 
     grid.innerHTML = '';
-    for (const page of pages) {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = page.html;
-      Array.from(tmp.children).forEach(child => grid.appendChild(child));
-    }
+    channels.forEach((ch, idx) => {
+      grid.appendChild(MSTORE.createChannelCard(ch, idx));
+    });
 
-    const count = grid.querySelectorAll('.channel-card').length;
-    document.getElementById('stat-count').textContent = count;
+    document.getElementById('stat-count').textContent = channels.length;
 
-    /* Mouse glow (event delegation so it works on injected cards) */
+    /* Mouse glow (event delegation) */
     grid.addEventListener('mousemove', (e) => {
       const card = e.target.closest('.channel-card');
       if (!card) return;
