@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="M.STUDIO Terms of Service — rules for member channels, JavaScript submission, acceptable use, and our zero-tolerance fraud and spam policy.">
+  <title>Terms of Service — M.STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      color-scheme:dark;
+      --bg:#080811;
+      --text:#f4f2ff;
+      --muted:#aaa7c0;
+      --cyan:#00e0ff;
+      --purple:#a855f7;
+      --line:rgba(255,255,255,.09);
+      --panel:rgba(255,255,255,.04);
+    }
+    html{scroll-behavior:smooth;scroll-padding-top:96px}
+    body{
+      min-height:100vh;background:var(--bg);color:var(--text);
+      font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;
+      overflow-x:hidden;line-height:1.7;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none}
+    ::selection{background:rgba(0,224,255,.28)}
+
+    /* ---------- Background ---------- */
+    .background{
+      position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size:64px 64px;
+      mask-image:radial-gradient(ellipse at 50% 15%,#000 10%,transparent 80%);
+      -webkit-mask-image:radial-gradient(ellipse at 50% 15%,#000 10%,transparent 80%);
+    }
+    .glow{position:absolute;width:460px;height:460px;border-radius:50%;filter:blur(130px);opacity:.20}
+    .glow.one{top:-190px;left:-130px;background:var(--cyan)}
+    .glow.two{right:-190px;top:28%;background:var(--purple)}
+    .glow.three{bottom:-220px;left:35%;background:var(--cyan);opacity:.12}
+
+    /* ---------- Header ---------- */
+    header{
+      position:sticky;top:0;z-index:50;
+      border-bottom:1px solid var(--line);
+      background:rgba(8,8,17,.72);
+      backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    }
+    nav{max-width:1160px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font-size:1.3rem;font-weight:700;letter-spacing:-.7px;white-space:nowrap}
+    .logo span{background:linear-gradient(120deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .nav-links{display:flex;align-items:center;gap:22px}
+    .nav-link{color:var(--muted);font-size:.93rem;transition:color .2s;white-space:nowrap}
+    .nav-link:hover{color:var(--cyan)}
+    .nav-link.active{color:var(--text)}
+
+    /* ---------- Hero ---------- */
+    main{max-width:1160px;margin:auto;padding:0 24px}
+    .hero{padding:74px 0 44px;border-bottom:1px solid var(--line)}
+    .eyebrow{
+      display:inline-block;padding:7px 14px;margin-bottom:22px;
+      border:1px solid rgba(255,255,255,.12);border-radius:100px;
+      background:rgba(255,255,255,.04);color:#d5d2e8;font-size:.78rem;
+      letter-spacing:.08em;text-transform:uppercase;
+    }
+    h1{font-size:clamp(2.3rem,6.5vw,4.4rem);line-height:1.04;letter-spacing:-.05em}
+    h1 em{
+      font-style:normal;
+      background:linear-gradient(120deg,var(--cyan),var(--purple));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .hero p.lede{max-width:720px;margin-top:20px;color:var(--muted);font-size:1.05rem;line-height:1.8}
+    .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 14px;border-radius:100px;
+      border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);
+      font-size:.82rem;color:var(--muted);
+    }
+    .chip b{color:var(--text);font-weight:600}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+
+    /* ---------- Layout ---------- */
+    .layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:60px;padding:52px 0 96px;align-items:start}
+
+    /* ---------- TOC ---------- */
+    .toc{
+      position:sticky;top:96px;align-self:start;
+      max-height:calc(100vh - 132px);overflow-y:auto;
+      padding-right:10px;
+    }
+    .toc h2{
+      font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+      color:#8f8cab;margin-bottom:14px;font-weight:600;
+    }
+    .toc ol{list-style:none;display:flex;flex-direction:column;gap:2px;counter-reset:toc}
+    .toc a{
+      display:block;padding:7px 12px;border-radius:9px;
+      font-size:.86rem;color:var(--muted);border-left:2px solid transparent;
+      transition:color .2s,background .2s,border-color .2s;line-height:1.4;
+    }
+    .toc a:hover{color:var(--text);background:rgba(255,255,255,.045)}
+    .toc a.active{
+      color:var(--text);background:rgba(0,224,255,.075);
+      border-left-color:var(--cyan);
+    }
+    .toc::-webkit-scrollbar{width:6px}
+    .toc::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:10px}
+
+    /* ---------- Content ---------- */
+    .content{min-width:0}
+    .tos-section{padding-top:46px;margin-top:46px;border-top:1px solid var(--line)}
+    .tos-section:first-child{padding-top:0;margin-top:0;border-top:0}
+    .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+    .sec-num{
+      flex:0 0 auto;display:grid;place-items:center;
+      width:38px;height:38px;border-radius:11px;
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(145deg,rgba(0,224,255,.16),rgba(168,85,247,.14));
+      font-size:.86rem;font-weight:700;color:var(--text);
+      letter-spacing:-.02em;
+    }
+    h2.sec-title{font-size:clamp(1.3rem,2.6vw,1.75rem);letter-spacing:-.035em;line-height:1.25;padding-top:4px}
+    h3{font-size:1.06rem;letter-spacing:-.02em;margin:26px 0 10px;color:#e8e5ff}
+    h4{font-size:.95rem;margin:18px 0 8px;color:#d6d3ea;font-weight:600}
+    .content p{color:var(--muted);margin-bottom:14px;font-size:.98rem;line-height:1.85}
+    .content p strong{color:var(--text);font-weight:600}
+    .content ul,.content ol{margin:0 0 16px 0;padding-left:0;list-style:none}
+    .content ul li,.content ol li{
+      position:relative;padding-left:24px;margin-bottom:9px;
+      color:var(--muted);font-size:.97rem;line-height:1.8;
+    }
+    .content ul li::before{
+      content:"";position:absolute;left:4px;top:.68em;
+      width:6px;height:6px;border-radius:50%;
+      background:linear-gradient(120deg,var(--cyan),var(--purple));
+    }
+    .content ol{counter-reset:item}
+    .content ol li::before{
+      counter-increment:item;content:counter(item) ".";
+      position:absolute;left:0;top:0;
+      color:var(--cyan);font-size:.88rem;font-weight:700;
+    }
+    .content li strong{color:var(--text);font-weight:600}
+
+    /* ---------- Callouts ---------- */
+    .callout{
+      position:relative;margin:24px 0;padding:20px 22px 20px 24px;
+      border-radius:16px;border:1px solid rgba(255,255,255,.1);
+      background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+      overflow:hidden;
+    }
+    .callout::before{
+      content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+      background:linear-gradient(180deg,var(--cyan),var(--purple));
+    }
+    .callout .callout-title{
+      display:flex;align-items:center;gap:9px;
+      font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--text);font-weight:700;margin-bottom:9px;
+    }
+    .callout p:last-child,.callout ul:last-child,.callout ol:last-child{margin-bottom:0}
+    .callout.warn{border-color:rgba(251,191,36,.26);background:linear-gradient(145deg,rgba(251,191,36,.09),rgba(255,255,255,.015))}
+    .callout.warn::before{background:linear-gradient(180deg,#fbbf24,#f97316)}
+    .callout.danger{border-color:rgba(248,113,113,.3);background:linear-gradient(145deg,rgba(248,113,113,.1),rgba(255,255,255,.015))}
+    .callout.danger::before{background:linear-gradient(180deg,#f87171,#ef4444)}
+    .callout.danger .callout-title{color:#ffb4b4}
+    .callout.ok{border-color:rgba(52,211,153,.26);background:linear-gradient(145deg,rgba(52,211,153,.09),rgba(255,255,255,.015))}
+    .callout.ok::before{background:linear-gradient(180deg,#34d399,#10b981)}
+
+    /* ---------- Cards ---------- */
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0}
+    .mini-card{
+      padding:18px;border-radius:15px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(8,8,17,.55);
+      transition:border-color .2s,transform .2s;
+    }
+    .mini-card:hover{border-color:rgba(0,224,255,.35);transform:translateY(-3px)}
+    .mini-card .k{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8f8cab;margin-bottom:7px}
+    .mini-card .v{font-size:.95rem;color:var(--text);font-weight:600;line-height:1.5;word-break:break-word}
+    .mini-card .v small{display:block;font-weight:400;color:var(--muted);font-size:.82rem;margin-top:5px;line-height:1.6}
+
+    /* ---------- Table ---------- */
+    .table-wrap{overflow-x:auto;margin:22px 0;border:1px solid rgba(255,255,255,.1);border-radius:15px}
+    table{width:100%;border-collapse:collapse;min-width:560px}
+    th,td{padding:14px 16px;text-align:left;font-size:.9rem;border-bottom:1px solid var(--line)}
+    th{
+      background:rgba(255,255,255,.045);color:var(--text);
+      font-weight:600;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+    }
+    td{color:var(--muted);line-height:1.7}
+    tr:last-child td{border-bottom:0}
+    td strong{color:var(--text)}
+
+    /* ---------- Badge ---------- */
+    .badge{
+      display:inline-block;padding:3px 10px;border-radius:100px;
+      font-size:.74rem;font-weight:700;letter-spacing:.04em;
+      border:1px solid rgba(248,113,113,.35);
+      background:rgba(248,113,113,.14);color:#ffb4b4;
+      white-space:nowrap;
+    }
+    .badge.good{border-color:rgba(52,211,153,.32);background:rgba(52,211,153,.13);color:#7ee7c0}
+
+    /* ---------- Back to top ---------- */
+    .to-top{
+      position:fixed;right:22px;bottom:22px;z-index:60;
+      width:46px;height:46px;display:grid;place-items:center;
+      border-radius:50%;border:1px solid rgba(255,255,255,.13);
+      background:rgba(12,12,24,.85);backdrop-filter:blur(12px);
+      color:var(--text);font-size:1.05rem;cursor:pointer;
+      opacity:0;pointer-events:none;transform:translateY(10px);
+      transition:opacity .25s,transform .25s,border-color .2s;
+    }
+    .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+    .to-top:hover{border-color:rgba(0,224,255,.5)}
+
+    /* ---------- Footer ---------- */
+    footer{
+      border-top:1px solid var(--line);
+      padding:34px 24px;text-align:center;color:var(--muted);font-size:.86rem;
+    }
+    footer .foot-links{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:14px}
+    footer a{transition:color .2s}
+    footer a:hover{color:var(--cyan)}
+    footer .fine{max-width:640px;margin:0 auto;line-height:1.75;font-size:.8rem;color:#8f8cab}
+
+    /* ---------- Responsive ---------- */
+    @media(max-width:920px){
+      .layout{grid-template-columns:1fr;gap:36px;padding:38px 0 72px}
+      .toc{
+        position:static;max-height:none;overflow:visible;
+        padding:20px;border-radius:16px;
+        border:1px solid rgba(255,255,255,.1);
+        background:rgba(255,255,255,.03);
+      }
+      .toc ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:2px}
+    }
+    @media(max-width:560px){
+      nav{padding:14px 18px}
+      main{padding:0 18px}
+      .nav-links{gap:14px}
+      .nav-link{font-size:.85rem}
+      .hero{padding:52px 0 34px}
+      .hero p.lede{font-size:.97rem}
+      .tos-section{padding-top:34px;margin-top:34px}
+      .sec-num{width:32px;height:32px;font-size:.78rem;border-radius:9px}
+      .callout{padding:17px 17px 17px 20px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *{transition:none!important;animation:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="glow three"></div>
+  </div>
+
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="logo" href="index.html" aria-label="M.STUDIO home"><span>M</span>.STUDIO</a>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="index.html#channels">Channels</a>
+        <a class="nav-link active" href="terms.html" aria-current="page">Terms</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="eyebrow">Legal · M.STUDIO</div>
+      <h1>Terms of <em>Service</em></h1>
+      <p class="lede">
+        These Terms of Service govern every channel, page, script and link published by
+        M.STUDIO, operated by MKR Company. Please read them carefully — they explain how
+        member channels are built, what content is allowed, and exactly what happens if a
+        channel is used for fraud or spam.
+      </p>
+      <div class="meta-row">
+        <span class="chip"><span class="dot"></span> Effective: <b>1 January 2026</b></span>
+        <span class="chip">Last updated: <b>12 February 2026</b></span>
+        <span class="chip">Version <b>2.4</b></span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- ================= TABLE OF CONTENTS ================= -->
+      <aside class="toc" aria-label="Table of contents">
+        <h2>On this page</h2>
+        <ol id="toc-list">
+          <li><a href="#s1">1. Introduction and Acceptance</a></li>
+          <li><a href="#s2">2. Definitions</a></li>
+          <li><a href="#s3">3. About M.STUDIO and MKR Company</a></li>
+          <li><a href="#s4">4. Eligibility and Accounts</a></li>
+          <li><a href="#s5">5. How Our Channel Publishing Model Works</a></li>
+          <li><a href="#s6">6. Technical Requirements for Channel Submission</a></li>
+          <li><a href="#s7">7. Ownership and Licence of Your Channel</a></li>
+          <li><a href="#s8">8. Acceptable Use Policy</a></li>
+          <li><a href="#s9">9. Prohibited Content and Conduct</a></li>
+          <li><a href="#s10">10. Fraud and Spam — Zero Tolerance</a></li>
+          <li><a href="#s11">11. The FRAUD and SPAM Labelling Policy</a></li>
+          <li><a href="#s12">12. Investigation, Evidence and Notice</a></li>
+          <li><a href="#s13">13. Enforcement Actions and Penalties</a></li>
+          <li><a href="#s14">14. Appeals and Reinstatement</a></li>
+          <li><a href="#s15">15. Third-Party JavaScript and Security</a></li>
+          <li><a href="#s16">16. Courses and Work Relationships</a></li>
+          <li><a href="#s17">17. Intellectual Property Rights</a></li>
+          <li><a href="#s18">18. Privacy, Data and Public Visibility</a></li>
+          <li><a href="#s19">19. Disclaimers of Warranties</a></li>
+          <li><a href="#s20">20. Limitation of Liability</a></li>
+          <li><a href="#s21">21. Indemnification</a></li>
+          <li><a href="#s22">22. Suspension and Termination</a></li>
+          <li><a href="#s23">23. Changes to These Terms</a></li>
+          <li><a href="#s24">24. Governing Law and Disputes</a></li>
+          <li><a href="#s25">25. Miscellaneous Provisions</a></li>
+          <li><a href="#s26">26. Contact Information</a></li>
+        </ol>
+      </aside>
+
+      <!-- ================= CONTENT ================= -->
+      <article class="content">
+
+        <!-- ---------- 1 ---------- -->
+        <section class="tos-section" id="s1">
+          <div class="sec-head">
+            <div class="sec-num">01</div>
+            <h2 class="sec-title">Introduction and Acceptance of These Terms</h2>
+          </div>
+          <p>
+            Welcome to <strong>M.STUDIO</strong>. M.STUDIO is a channel publishing platform operated by
+            <strong>MKR Company</strong>. We build and host discoverable member channels for people who
+            study with us, who take our courses, and who work with our company on real projects. This
+            document — our <strong>Terms of Service</strong> — is the agreement between you and MKR Company
+            that governs your access to and use of every page, script, endpoint, sub-domain and published
+            channel that we operate.
+          </p>
+          <p>
+            By visiting M.STUDIO, by submitting a channel, by sending us a JavaScript URL, by claiming a
+            member profile, or by simply browsing the channel directory, you confirm that you have read,
+            understood and accepted these Terms in full. If you do not agree with any part of these Terms,
+            you must not use the platform, and you must not submit a channel.
+          </p>
+          <p>
+            These Terms apply to all visitors, members, students, collaborators, contractors and channel
+            owners. Where you submit a channel on behalf of an organisation, you confirm that you have the
+            authority to bind that organisation to these Terms, and the words "you" and "your" refer to
+            both you personally and that organisation.
+          </p>
+          <p>
+            We may also publish additional policies, guidelines or notices. Where those documents conflict
+            with these Terms, these Terms control unless the other document explicitly states otherwise and
+            is issued by us in writing.
+          </p>
+          <div class="callout">
+            <div class="callout-title">Plain-language summary</div>
+            <p>
+              You design your own channel. You send us a JavaScript URL. We fetch that JavaScript, render
+              it into a clean HTML page, and publish it as your channel. We host the outcome — we do not
+              invent your content. In exchange, you agree that your channel is honest, lawful and
+              non-deceptive. If it is not, we can label it, hide it or remove it.
+            </p>
+          </div>
+        </section>
+
+        <!-- ---------- 2 ---------- -->
+        <section class="tos-section" id="s2">
+          <div class="sec-head">
+            <div class="sec-num">02</div>
+            <h2 class="sec-title">Definitions</h2>
+          </div>
+          <p>
+            The following definitions apply throughout these Terms. Where a term is capitalised, it has the
+            meaning given below.
+          </p>
+          <ul>
+            <li><strong>"M.STUDIO", "we", "us", "our"</strong> — the channel publishing platform operated
+              by MKR Company, including its public pages, channel directory, channel viewer, APIs and all
+              linked properties.</li>
+            <li><strong>"MKR Company"</strong> — the parent company that owns and operates M.STUDIO, its
+              infrastructure, and the related properties described in Section 3.</li>
+            <li><strong>"Member"</strong> — any person who has enrolled in a course, joined a programme,
+              collaborated on a project, or worked with MKR Company in any capacity and who has been
+              issued or recognised with a member channel.</li>
+            <li><strong>"Channel"</strong> — the publicly viewable HTML page that we generate and publish
+              on your behalf after fetching the JavaScript URL you provide. A channel may contain
+              interactive elements, layout, text, links, media references and other content that you
+              authored in your script.</li>
+            <li><strong>"Channel Script"</strong> — the JavaScript file or JavaScript URL that you design,
+              write, host and submit to us. This script is the sole creative input we use to build your
+              channel page.</li>
+            <li><strong>"JavaScript URL"</strong> — the publicly reachable HTTPS address from which we
+              fetch your Channel Script. It must be directly accessible to our servers without
+              authentication, paywall, cookies or access restrictions.</li>
+            <li><strong>"Channel Page"</strong> — the rendered HTML document we produce by executing and
+              capturing your Channel Script, together with the wrapper, metadata, navigation and styling
+              that we add.</li>
+            <li><strong>"Channel Directory"</strong> — the public listing of member channels available at
+              M.STUDIO, including the discovery grid on the homepage.</li>
+            <li><strong>"Linked Properties"</strong> — the websites, sub-domains and endpoints that
+              operate in connection with M.STUDIO, including but not limited to
+              <strong>organization.oneapp.dev</strong> and
+              <strong>m.taqi-studio.duckdns.org</strong>.</li>
+            <li><strong>"Content"</strong> — everything contained within, referenced by, or generated from
+              your Channel Script, including text, images, audio, video, code, links, forms, buttons,
+              third-party embeds, metadata and any user-facing element.</li>
+            <li><strong>"Fraud"</strong> — any act, attempt or scheme intended to obtain money, property,
+              data, credentials, access or advantage from another person by deception, misrepresentation,
+              impersonation, false promises, fake services, phishing, or any other dishonest means.</li>
+            <li><strong>"Spam"</strong> — unsolicited or manipulative activity including bulk unwanted
+              messaging, deceptive redirects, cloaking, forced pop-ups, fake engagement, misleading
+              advertising, link farming, or content engineered to manipulate search engines, users or our
+              directory.</li>
+            <li><strong>"FRAUD &amp; SPAM Label"</strong> — the permanent or temporary public marker we may
+              apply to a member profile or channel, as described in Section 11.</li>
+            <li><strong>"Account"</strong> — any member profile, identity record or credential set we
+              maintain for you.</li>
+            <li><strong>"Applicable Law"</strong> — all laws, regulations, rules and regulatory guidance
+              that apply to you, to us, to the platform or to your channel in the relevant jurisdiction.</li>
+          </ul>
+        </section>
+
+        <!-- ---------- 3 ---------- -->
+        <section class="tos-section" id="s3">
+          <div class="sec-head">
+            <div class="sec-num">03</div>
+            <h2 class="sec-title">About M.STUDIO, MKR Company and Our Linked Properties</h2>
+          </div>
+          <p>
+            M.STUDIO is not a generic website builder, and it is not an anonymous hosting service. It is a
+            <strong>curated member channel platform</strong>. Every channel published here belongs to a
+            person or team that has a real relationship with us — someone who studied with us, took one of
+            our courses, joined one of our programmes, or worked alongside MKR Company on a project.
+          </p>
+          <p>
+            That relationship is the foundation of our trust model. Because we know our members, we can
+            stand behind the channels we publish. Because we stand behind the channels we publish, we take
+            misuse extremely seriously.
+          </p>
+          <p>
+            The following properties operate together as one connected ecosystem under MKR Company:
+          </p>
+          <div class="card-grid">
+            <div class="mini-card">
+              <div class="k">Primary platform</div>
+              <div class="v">M.STUDIO<small>Channel directory, member discovery, channel viewer</small></div>
+            </div>
+            <div class="mini-card">
+              <div class="k">Linked property</div>
+              <div class="v">organization.oneapp.dev<small>Operational endpoint linked to the M.STUDIO ecosystem</small></div>
+            </div>
+            <div class="mini-card">
+              <div class="k">Linked property</div>
+              <div class="v">m.taqi-studio.duckdns.org<small>Member channel delivery endpoint</small></div>
+            </div>
+            <div class="mini-card">
+              <div class="k">Operator</div>
+              <div class="v">MKR Company<small>Owns and operates all of the above</small></div>
+            </div>
+          </div>
+          <p>
+            These properties are <strong>linked and operated by the same company</strong>. That means
+            these Terms apply equally to all of them. A channel published through M.STUDIO, a page served
+            from organization.oneapp.dev, and a page served from m.taqi-studio.duckdns.org are all
+            governed by the same rules, the same content standards and the same enforcement powers.
+          </p>
+          <p>
+            It also means that our enforcement is <strong>ecosystem-wide</strong>. If a channel is found
+            to be fraudulent, spam-based or deceptive, the FRAUD &amp; SPAM label, the suspension or the
+            removal applies across every linked property — not only on the page where the problem was
+            first detected. You cannot escape enforcement by moving the same content from one of our
+            domains to another.
+          </p>
+          <div class="callout warn">
+            <div class="callout-title">Important</div>
+            <p>
+              M.STUDIO, MKR Company, organization.oneapp.dev and m.taqi-studio.duckdns.org are one
+              connected system. Do not submit a channel to one property expecting different rules,
+              different standards or a different outcome.
+            </p>
+          </div>
+        </section>
+
+        <!-- ---------- 4 ---------- -->
+        <section class="tos-section" id="s4">
+          <div class="sec-head">
+            <div class="sec-num">04</div>
+            <h2 class="sec-title">Eligibility and Accounts</h2>
+          </div>
+          <p>
+            To own or publish a channel on M.STUDIO, you must meet the following conditions at all times:
+          </p>
+          <ol>
+            <li><strong>Real relationship.</strong> You must be a genuine member — someone who has taken
+              our courses, enrolled in our programmes, or worked with MKR Company on real work. Channels
+              are issued to members, not to strangers.</li>
+            <li><strong>Real identity.</strong> The identity behind your channel must be real and
+              verifiable. You may use a display name, but you may not impersonate another person, brand,
+              company, government body or one of our linked properties.</li>
+            <li><strong>Legal capacity.</strong> You must be old enough to enter into a binding contract
+              in your jurisdiction. If you are a minor, you may only publish a channel with the verified
+              consent of a parent or legal guardian who accepts these Terms on your behalf.</li>
+            <li><strong>Account security.</strong> You are responsible for keeping your credentials,
+              submission links and hosting access secure. Any activity performed through your channel or
+              your JavaScript URL is treated as your activity.</li>
+            <li><strong>Accurate information.</strong> All information you provide to us — including your
+              display name, description, contact details and channel metadata — must be accurate,
+              current and not misleading.</li>
+            <li><strong>One accountable owner.</strong> Every channel must have one clearly accountable
+              owner. Shared authorship is allowed, but accountability is not shared — one person is
+              always responsible.</li>
+          </ol>
+          <p>
+            We may verify eligibility at any time. If we cannot confirm that you are a genuine member, or
+            if the information you gave us turns out to be false, we may suspend your channel, remove it
+            from the directory, or decline to publish it in the first place.
+          </p>
+          <h3>Account transfers</h3>
+          <p>
+            Channels are personal. You may not sell, rent, trade or transfer a channel to another person
+            without our prior written consent. Any unauthorised transfer is void, and we may reclaim the
+            channel and reassign it to its original owner or remove it entirely.
+          </p>
+        </section>
+
+        <!-- ---------- 5 ---------- -->
+        <section class="tos-section" id="s5">
+          <div class="sec-head">
+            <div class="sec-num">05</div>
+            <h2 class="sec-title">How Our Channel Publishing Model Works</h2>
+          </div>
+          <p>
+            This is the most important section of these Terms, because it explains exactly what our role
+            is and what your role is. Please read it carefully.
+          </p>
+          <h3>Step 1 — You design your channel yourself</h3>
+          <p>
+            The creative work is entirely yours. You decide what your channel looks like, what it says,
+            how it is structured, what it links to, and how it behaves. We do not design your channel for
+            you, and we do not supply a template library or content pack. You are the author.
+          </p>
+          <h3>Step 2 — You convert your channel into JavaScript</h3>
+          <p>
+            Once your design is ready, you convert it into a <strong>JavaScript file</strong>. This script
+            is your channel in code form. It may be a single file or a bundle, and it must be
+            self-contained enough to render your channel correctly when executed by our renderer.
+          </p>
+          <h3>Step 3 — You give us the JavaScript URL</h3>
+          <p>
+            You host that JavaScript file yourself, wherever you choose — your own server, a CDN, a static
+            host, a repository — and you send us the <strong>JavaScript URL</strong>. That URL is the
+            single input we accept from you.
+          </p>
+          <h3>Step 4 — We fetch your JavaScript</h3>
+          <p>
+            When you submit, and whenever we rebuild or refresh your channel, our systems
+            <strong>fetch the JavaScript URL you provided</strong>. We retrieve the file over HTTPS and
+            execute it inside our rendering environment.
+          </p>
+          <h3>Step 5 — We build an HTML page</h3>
+          <p>
+            We take the output of your script and
+            <strong>generate a clean HTML page</strong> — the Channel Page. This page is then wrapped in
+            our standard shell, which adds the header, footer, metadata, responsive behaviour, directory
+            integration and discovery links that make it part of M.STUDIO.
+          </p>
+          <h3>Step 6 — We publish it as a channel</h3>
+          <p>
+            The finished Channel Page is published and made available through the M.STUDIO directory and
+            through our linked properties. From that moment, it is a live public channel, discoverable by
+            anyone who visits the directory.
+          </p>
+          <div class="callout">
+            <div class="callout-title">What this means in practice</div>
+            <ul>
+              <li>We are a <strong>renderer and publisher</strong>, not an author. Your script is your
+                content, and your content is your responsibility.</li>
+              <li>We do <strong>not</strong> pre-screen every line of your script before publishing. The
+                presence of a channel in our directory is not an endorsement of every claim it makes.</li>
+              <li>We <strong>do</strong> investigate reports, monitor for abuse patterns, and act
+                decisively when we find fraud or spam — see Sections 10 to 13.</li>
+              <li>Because we fetch your script, you must keep the JavaScript URL live and reachable. If
+                it breaks, your channel breaks.</li>
+            </ul>
+          </div>
+          <p>
+            You acknowledge that the technical process described above involves automated retrieval and
+            execution of code that you supply. You accept the consequences of that code, including how it
+            renders, what it displays, what it links to, and what it collects from your own visitors.
+          </p>
+        </section>
+
+        <!-- ---------- 6 ---------- -->
+        <section class="tos-section" id="s6">
+          <div class="sec-head">
+            <div class="sec-num">06</div>
+            <h2 class="sec-title">Technical Requirements for Channel Submission</h2>
+          </div>
+          <p>
+            For your channel to be built and published correctly, your JavaScript URL and Channel Script
+            must satisfy the following technical requirements. Failure to meet them may result in a broken
+            channel, a failed build, or a rejection.
+          </p>
+          <h3>6.1 The JavaScript URL</h3>
+          <ul>
+            <li><strong>HTTPS only.</strong> Plain HTTP URLs are rejected. Mixed content is not
+              permitted.</li>
+            <li><strong>Publicly accessible.</strong> Our servers must be able to fetch the URL without
+              logging in, without a cookie, without a token, and without bypassing a paywall or
+              CAPTCHA.</li>
+            <li><strong>Stable and permanent.</strong> The URL must not expire after a short period. It
+              must not be behind a rate-limit that blocks legitimate fetches.</li>
+            <li><strong>Correct content type.</strong> The response should be served as
+              <code>application/javascript</code> or <code>text/javascript</code>, and must be valid
+              JavaScript.</li>
+            <li><strong>No authentication.</strong> Signed URLs with short expiry are not supported for
+              published channels.</li>
+            <li><strong>No download prompts.</strong> The URL must render the script inline, not trigger
+              a file download.</li>
+          </ul>
+          <h3>6.2 The Channel Script</h3>
+          <ul>
+            <li><strong>Self-contained rendering.</strong> Your script should produce the full channel
+              output when executed, without depending on secrets or private endpoints.</li>
+            <li><strong>No server-side secrets.</strong> Never embed API keys, private tokens, database
+              credentials or passwords in the script. Anything in a fetched script is public.</li>
+            <li><strong>No malicious behaviour.</strong> The script must not attempt to access the host
+              environment, escalate privileges, exfiltrate data, install persistence, hijack navigation,
+              or interfere with our platform or other channels.</li>
+            <li><strong>No automatic downloads.</strong> The script must not force file downloads, drive-by
+              installations, or silent redirects.</li>
+            <li><strong>No credential harvesting.</strong> The script must not collect passwords, card
+              numbers, OTPs, identity documents or financial credentials from visitors.</li>
+            <li><strong>Reasonable size and performance.</strong> Scripts should load in a reasonable time
+              and must not block, hang or crash the renderer.</li>
+            <li><strong>Stable output.</strong> Your script should render the same channel consistently.
+              Randomised, time-dependent or cloaked output that changes based on the reviewer is treated
+              as suspicious.</li>
+          </ul>
+          <h3>6.3 Third-party resources</h3>
+          <p>
+            You may reference third-party assets (fonts, images, libraries) from your script. You are
+            responsible for ensuring you have the right to use them, that they are lawful, and that they
+            do not introduce malware, tracking that violates Applicable Law, or content that breaches
+            Section 9.
+          </p>
+          <h3>6.4 Builds and rebuilds</h3>
+          <p>
+            We may rebuild your channel at any time — when you request a refresh, when the script changes,
+            when we run integrity checks, or as part of routine maintenance. Each build overwrites the
+            previously published Channel Page. We are not obligated to keep historical versions, and we
+            are not an archive or backup service for your content.
+          </p>
+          <div class="callout warn">
+            <div class="callout-title">If your URL goes down</div>
+            <p>
+              If your JavaScript URL becomes unreachable, returns an error, or stops producing valid
+              output, your channel may display an error state, be hidden from the directory, or be marked
+              unavailable. We are not liable for downtime caused by your own hosting.
+            </p>
+          </div>
+        </section>
+
+        <!-- ---------- 7 ---------- -->
+        <section class="tos-section" id="s7">
+          <div class="sec-head">
+            <div class="sec-num">07</div>
+            <h2 class="sec-title">Ownership and Licence of Your Channel</h2>
+          </div>
+          <p>
+            You keep ownership of your creative work. Nothing in these Terms transfers your intellectual
+            property to us. However, in order to publish and operate your channel, we need certain
+            permissions — and you grant them to us by submitting a channel.
+          </p>
+          <h3>7.1 What you own</h3>
+          <p>
+            You retain all rights in the original content you author in your Channel Script, including
+            your layout, text, graphics and design. You represent that you own it, or that you have
+            obtained all necessary rights, licences and permissions to use and publish it.
+          </p>
+          <h3>7.2 The licence you grant us</h3>
+          <p>
+            By submitting a channel, you grant MKR Company a <strong>worldwide, non-exclusive,
+            royalty-free, sublicensable licence</strong> to:
+          </p>
+          <ul>
+            <li>Fetch, execute and render your Channel Script;</li>
+            <li>Generate, store and serve the resulting Channel Page;</li>
+            <li>Display your channel name, description, thumbnail and metadata in the directory;</li>
+            <li>Cache, compress and transform your output for performance and compatibility;</li>
+            <li>Reproduce and display your channel through all Linked Properties;</li>
+            <li>Use your channel name and description for index, search and discovery purposes.</li>
+          </ul>
+          <p>
+            This licence exists solely to operate, promote and deliver the platform. It ends when your
+            channel is removed, except for copies retained in backups or archives for a reasonable period
+            and for content already lawfully cached or indexed by third parties.
+          </p>
+          <h3>7.3 What we may do with the page wrapper</h3>
+          <p>
+            The Channel Page wrapper — our header, footer, navigation, directory integration, metadata
+            layer and standard styling — is owned by MKR Company and licensed to you for display within
+            the platform only. You may not copy, mirror or reuse our wrapper outside of M.STUDIO and its
+            Linked Properties.
+          </p>
+          <h3>7.4 Removal of content</h3>
+          <p>
+            We may remove, hide or modify any part of a channel that violates these Terms, Applicable Law
+            or the rights of a third party. Where practical, we will tell you what was removed and why.
+            Where the violation is serious — particularly fraud or spam — we may act immediately without
+            prior notice.
+          </p>
+        </section>
+
+        <!-- ---------- 8 ---------- -->
+        <section class="tos-section" id="s8">
+          <div class="sec-head">
+            <div class="sec-num">08</div>
+            <h2 class="sec-title">Acceptable Use Policy</h2>
+          </div>
+          <p>
+            M.STUDIO is a creative and professional space. We welcome a very broad range of channels —
+            portfolios, project showcases, learning journals, interactive demos, tools, microsites,
+            personal pages, business pages, community pages, and almost anything else you can build.
+            The only hard boundary is honesty.
+          </p>
+          <div class="callout ok">
+            <div class="callout-title">All kinds of channels are allowed</div>
+            <p>
+              Except fraudulent and spam channels, <strong>every kind of channel is welcome</strong>.
+              You are free to design your channel however you like, for whatever lawful purpose you
+              like.
+            </p>
+          </div>
+          <h3>8.1 You agree that you will</h3>
+          <ul>
+            <li>Use the platform in compliance with all Applicable Law;</li>
+            <li>Provide accurate information about yourself and your channel;</li>
+            <li>Keep your JavaScript URL live, secure and under your control;</li>
+            <li>Respond to legitimate notices from us in a timely manner;</li>
+            <li>Respect the rights, privacy and dignity of other people;</li>
+            <li>Report channels that you believe are fraudulent, spam-based or unlawful;</li>
+            <li>Ensure your channel does not mislead a reasonable visitor in any material way.</li>
+          </ul>
+          <h3>8.2 You agree that you will not</h3>
+          <ul>
+            <li>Attempt to bypass, probe or disrupt our platform, renderer, servers or security;</li>
+            <li>Scrape, mirror or republish channels belonging to other members without permission;</li>
+            <li>Impersonate M.STUDIO, MKR Company, organization.oneapp.dev,
+              m.taqi-studio.duckdns.org or any staff member;</li>
+            <li>Use another member's identity, brand or channel name to mislead visitors;</li>
+            <li>Upload or execute code intended to damage, spy on or take control of a device;</li>
+            <li>Send unsolicited messages, invitations or payment requests to other members;</li>
+            <li>Use the directory to advertise or promote unlawful goods or services;</li>
+            <li>Create multiple channels to evade a suspension, a label or a removal;</li>
+            <li>Use automated means to inflate views, clicks, engagement or directory ranking.</li>
+          </ul>
+          <h3>8.3 Reporting abuse</h3>
+          <p>
+            If you encounter a channel that appears fraudulent, spam-based or otherwise harmful, please
+            report it to us using the contact details in Section 26. Include the channel name, the URL
+            and a short description of the problem. We review every report.
+          </p>
+        </section>
+
+        <!-- ---------- 9 ---------- -->
+        <section class="tos-section" id="s9">
+          <div class="sec-head">
+            <div class="sec-num">09</div>
+            <h2 class="sec-title">Prohibited Content and Conduct</h2>
+          </div>
+          <p>
+            The following categories of content and conduct are strictly prohibited on every channel and
+            every Linked Property. This list is illustrative, not exhaustive. We reserve the right to
+            determine, at our sole discretion, that a channel falls within the spirit of a prohibited
+            category even if it is not literally listed.
+          </p>
+          <h3>9.1 Fraud and deception</h3>
+          <ul>
+            <li>Schemes to obtain money, property or data from visitors by deception;</li>
+            <li>Fake services, fake products, fake investments, fake job offers, fake grants;</li>
+            <li>Advance-fee fraud, fake giveaways, fake prizes, fake lotteries;</li>
+            <li>Ponzi and pyramid schemes, "guaranteed returns", high-yield investment traps;</li>
+            <li>Impersonation of banks, payment processors, wallets, exchanges or government bodies;</li>
+            <li>Phishing pages, credential harvesting, fake login screens, fake OTP or KYC requests;</li>
+            <li>Fake invoices, fake receipts, fake payment confirmations, fake order pages;</li>
+            <li>False claims of affiliation with M.STUDIO, MKR Company or any Linked Property;</li>
+            <li>Misrepresenting a channel as official when it is not.</li>
+          </ul>
+          <h3>9.2 Spam and manipulation</h3>
+          <ul>
+            <li>Bulk unsolicited messaging, unsolicited SMS or email campaigns driven from a channel;</li>
+            <li>Forced redirects, automatic pop-ups, pop-unders, or "click to continue" traps;</li>
+            <li>Cloaking — showing different content to reviewers, crawlers and visitors;</li>
+            <li>Link farming, doorway pages, and pages built purely to capture search traffic;</li>
+            <li>Fake engagement, bot traffic, incentivised clicks, artificial ranking signals;</li>
+            <li>Auto-installing software, drive-by downloads, or forced notifications;</li>
+            <li>Aggressive countdown timers and pressure tactics designed to deceive.</li>
+          </ul>
+          <h3>9.3 Illegal and harmful content</h3>
+          <ul>
+            <li>Content that infringes copyright, trademark, patent or trade secret rights;</li>
+            <li>Content that violates privacy, including doxxing and non-consensual data exposure;</li>
+            <li>Harassment, threats, hate speech, or incitement to violence;</li>
+            <li>Child sexual abuse material, or any sexualisation of minors — reported immediately to
+              the relevant authorities;</li>
+            <li>Sale or promotion of illegal drugs, weapons, stolen goods or counterfeit documents;</li>
+            <li>Malware, ransomware, spyware, keyloggers, trojans or exploit kits;</li>
+            <li>Content that violates sanctions, export controls or anti-money-laundering rules.</li>
+          </ul>
+          <h3>9.4 Deceptive technical conduct</h3>
+          <ul>
+            <li>Scripts that attempt to read cookies, tokens or storage belonging to our platform;</li>
+            <li>Scripts that attempt to break out of the rendering sandbox;</li>
+            <li>Scripts that change their behaviour based on the reviewer's IP, user-agent or timing;</li>
+            <li>Scripts that fetch and display content from sources designed to defraud;</li>
+            <li>Scripts that hide their real destination behind obfuscated redirect chains;</li>
+            <li>Scripts that disable security warnings, browser protections or consent banners.</li>
+          </ul>
+          <div class="callout danger">
+            <div class="callout-title">Immediate action</div>
+            <p>
+              Where we identify content in this section, we may remove the channel immediately, apply a
+              FRAUD &amp; SPAM label, suspend the account, and preserve evidence for law enforcement —
+              without prior notice to you.
+            </p>
+          </div>
+        </section>
+
+        <!-- ---------- 10 ---------- -->
+        <section class="tos-section" id="s10">
+          <div class="sec-head">
+            <div class="sec-num">10</div>
+            <h2 class="sec-title">Fraud and Spam — Zero Tolerance</h2>
+          </div>
+          <p>
+            Let us be completely clear, because this is the single most important rule on our platform.
+          </p>
+          <p>
+            <strong>M.STUDIO has a zero-tolerance policy toward fraud and spam.</strong> If you use your
+            channel — or any page, script or link connected to it — to defraud people, to spam people, or
+            to build a deceptive operation, we will act against you. Not quietly. Publicly, permanently,
+            and across every property we operate.
+          </p>
+          <h3>10.1 What counts as fraud here</h3>
+          <p>
+            Fraud, for the purposes of these Terms, means any attempt to obtain money, property, data,
+            credentials, access or advantage from another person through deception. This includes:
+          </p>
+          <ul>
+            <li>Building a fake service page that takes payment and delivers nothing;</li>
+            <li>Building a page that collects card details, OTPs or passwords;</li>
+            <li>Building a page that promises returns, jobs, prizes or products that do not exist;</li>
+            <li>Building a page that impersonates a brand, a bank, a company or a public figure;</li>
+            <li>Building a page that charges for something that is free, or misstates what is being
+              sold;</li>
+            <li>Building a page that tricks users into installing software or granting permissions;</li>
+            <li>Using a legitimate-looking channel as the front for any of the above.</li>
+          </ul>
+          <h3>10.2 What counts as spam here</h3>
+          <p>
+            Spam means unsolicited, manipulative or deceptive distribution. This includes bulk messaging
+            driven by a channel, forced pop-ups, cloaked content, fake engagement, link farms and any
+            technique whose purpose is to push content at people who did not ask for it, or to manipulate
+            ranking and discovery systems.
+          </p>
+          <h3>10.3 The consequences</h3>
+          <p>
+            Where we find fraud or spam, we may take any or all of the following actions:
+          </p>
+          <ol>
+            <li>Apply a visible <strong>FRAUD &amp; SPAM</strong> label to the channel and profile;</li>
+            <li>Hide the channel from the directory and search;</li>
+            <li>Replace the channel page with a notice describing the violation;</li>
+            <li>Suspend the member account and freeze all related channels;</li>
+            <li>Permanently remove the channel and any re-submissions;</li>
+            <li>Block future submissions from the same identity, hosting or script;</li>
+            <li>Preserve logs, scripts and evidence for legal and law-enforcement purposes;</li>
+            <li>Cooperate fully with authorities, banks, platforms and victims.</li>
+          </ol>
+          <div class="callout danger">
+            <div class="callout-title">Read this twice</div>
+            <p>
+              If you take money from people by deception using a channel we host, we will label you.
+              The label will say <strong>FRAUD &amp; SPAM</strong>. It will be visible on your profile
+              and on your channel. It will also apply on organization.oneapp.dev and
+              m.taqi-studio.duckdns.org, because they are part of the same ecosystem. Fraud is not a
+              mistake we forgive. It is a line we do not cross.
+            </p>
+          </div>
+        </section>
+
+        <!-- ---------- 11 ---------- -->
+        <section class="tos-section" id="s11">
+          <div class="sec-head">
+            <div class="sec-num">11</div>
+            <h2 class="sec-title">The FRAUD &amp; SPAM Labelling Policy</h2>
+          </div>
+          <p>
+            This section explains exactly what the label is, when it is applied, how long it stays, and
+            what it means. We are publishing this openly so that there is no ambiguity: honesty is the
+            baseline of our platform, and deception has a visible consequence.
+          </p>
+          <h3>11.1 What the label is</h3>
+          <p>
+            The <span class="badge">FRAUD &amp; SPAM</span> label is a public marker applied to a member
+            profile and to the associated channel. Where it appears, a visitor can see clearly that the
+            channel has been found to engage in fraudulent or spam activity.
+          </p>
+          <h3>11.2 Where the label appears</h3>
+          <p>
+            When applied, the label may be displayed:
+          </p>
+          <ul>
+            <li>On the channel's entry in the M.STUDIO directory;</li>
+            <li>On the channel page itself, including as a header or banner;</li>
+            <li>On the member profile associated with the channel;</li>
+            <li>On any page served from our Linked Properties, including
+              organization.oneapp.dev and m.taqi-studio.duckdns.org;</li>
+            <li>On any additional property that we operate and that serves the same channel.</li>
+          </ul>
+          <h3>11.3 When the label is applied</h3>
+          <p>
+            We may apply the label where there is credible evidence that a channel has been used for
+            fraud, attempted fraud, spam, or a deceptive scheme. Evidence may come from:
+          </p>
+          <ul>
+            <li>Reports from members, visitors or the public;</li>
+            <li>Reports from banks, payment providers, platforms or authorities;</li>
+            <li>Our own monitoring and automated detection systems;</li>
+            <li>Technical analysis of the Channel Script and its network behaviour;</li>
+            <li>Admissions or statements made by the channel owner;</li>
+            <li>Patterns of complaints, chargebacks or abuse reports connected to the channel.</li>
+          </ul>
+          <h3>11.4 How long the label stays</h3>
+          <p>
+            The label is intended to be durable. It is not a temporary warning that disappears after a
+            day. Unless we decide otherwise in writing:
+          </p>
+          <ul>
+            <li>The label remains for as long as the channel exists in our records;</li>
+            <li>Where the channel is removed, the label may remain attached to the member record and to
+              the historical listing;</li>
+            <li>Where a fraud determination has been made, the label may be permanent;</li>
+            <li>The label may be applied again immediately if a new channel is submitted by the same
+              identity.</li>
+          </ul>
+          <h3>11.5 What the label is not</h3>
+          <p>
+            The label is not a court judgment and it is not a criminal conviction. It is our own
+            determination, made under these Terms, that the channel has been used for fraud or spam.
+            We make that determination in good faith based on the evidence available to us, and we may
+            revise it if new evidence emerges.
+          </p>
+          <h3>11.6 No circumvention</h3>
+          <p>
+            You may not attempt to circumvent the label by:
+          </p>
+          <ul>
+            <li>Submitting a new channel under a different name;</li>
+            <li>Moving your script to a new JavaScript URL;</li>
+            <li>Using a different identity or a third party's account;</li>
+            <li>Adding the original channel into a new channel as an embed or link;</li>
+            <li>Mirroring the same content on another Linked Property.</li>
+          </ul>
+          <p>
+            Where we detect circumvention, we will apply the label to the new channel as well, and we may
+            block the associated identity and hosting permanently.
+          </p>
+          <div class="callout">
+            <div class="callout-title">Our commitment to you</div>
+            <p>
+              We do not apply the FRAUD &amp; SPAM label casually. It is reserved for genuine abuse.
+              Legitimate mistakes, technical faults, disputed wording and ordinary disputes between
+              members are handled through normal support and correction — not through labelling.
+            </p>
+          </div>
+        </section>
+
+        <!-- ---------- 12 ---------- -->
+        <section class="tos-section" id="s12">
+          <div class="sec-head">
+            <div class="sec-num">12</div>
+            <h2 class="sec-title">Investigation, Evidence and Notice</h2>
+          </div>
+          <p>
+            We take a measured but firm approach to enforcement. This section describes how an
+            investigation normally works.
+          </p>
+          <h3>12.1 Intake</h3>
+          <p>
+            Reports and detections are logged and triaged. We prioritise cases involving money loss,
+            credential theft, impersonation of financial or government entities, and any risk to
+            vulnerable people.
+          </p>
+          <h3>12.2 Assessment</h3>
+          <p>
+            We review the channel, the Channel Script, the JavaScript URL, the network requests made at
+            render time, and any available reports. We may also compare the channel against other
+            channels, against known fraud patterns, and against our directory history.
+          </p>
+          <h3>12.3 Evidence preservation</h3>
+          <p>
+            Where we believe fraud or spam has occurred, we preserve the relevant evidence — script
+            snapshots, rendered output, request logs, timestamps and report records. This evidence may be
+            shared with authorities, financial institutions or affected parties where lawful and
+            necessary.
+          </p>
+          <h3>12.4 Notice to you</h3>
+          <p>
+            Where the case is not urgent, we will normally notify you before or shortly after taking
+            action. The notice will identify the concern and give you an opportunity to respond. Where
+            the case involves active fraud, ongoing harm, or risk of evidence destruction, we may act
+            first and notify afterwards — or not notify at all where doing so would compromise an
+            investigation or a legal obligation.
+          </p>
+          <h3>12.5 Your cooperation</h3>
+          <p>
+            You agree to cooperate with any investigation relating to your channel. This includes
+            answering reasonable questions, providing information about your JavaScript URL, and not
+            deleting evidence once you have been notified of an investigation.
+          </p>
+        </section>
+
+        <!-- ---------- 13 ---------- -->
+        <section class="tos-section" id="s13">
+          <div class="sec-head">
+            <div class="sec-num">13</div>
+            <h2 class="sec-title">Enforcement Actions and Penalties</h2>
+          </div>
+          <p>
+            Enforcement is proportionate to the conduct, but it is not negotiable where fraud is
+            involved. The table below summarises the actions we may take.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Finding</th>
+                  <th>Typical action</th>
+                  <th>Visibility</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Minor technical issue</strong></td>
+                  <td>Notice and request to fix</td>
+                  <td>Channel remains live</td>
+                </tr>
+                <tr>
+                  <td><strong>Policy wording issue</strong></td>
+                  <td>Request to correct or clarify</td>
+                  <td>Channel remains live</td>
+                </tr>
+                <tr>
+                  <td><strong>Misleading claim</strong></td>
+                  <td>Content removed, warning issued</td>
+                  <td>Channel may be limited</td>
+                </tr>
+                <tr>
+                  <td><strong>Repeated spam behaviour</strong></td>
+                  <td><span class="badge">FRAUD &amp; SPAM</span> label, directory hidden</td>
+                  <td>Visible label</td>
+                </tr>
+                <tr>
+                  <td><strong>Credential harvesting</strong></td>
+                  <td>Immediate suspension, label applied</td>
+                  <td>Visible label</td>
+                </tr>
+                <tr>
+                  <td><strong>Financial fraud</strong></td>
+                  <td>Permanent removal, label, evidence preserved, authorities notified</td>
+                  <td>Visible label</td>
+                </tr>
+                <tr>
+                  <td><strong>Circumvention</strong></td>
+                  <td>Identity and hosting blocked across all Linked Properties</td>
+                  <td>Visible label</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            We may also, at our discretion, publish aggregated transparency information about
+            enforcement — for example, the number of channels labelled or removed in a period — without
+            identifying individuals beyond the public label itself.
+          </p>
+        </section>
+
+        <!-- ---------- 14 ---------- -->
+        <section class="tos-section" id="s14">
+          <div class="sec-head">
+            <div class="sec-num">14</div>
+            <h2 class="sec-title">Appeals and Reinstatement</h2>
+          </div>
+          <p>
+            If you believe an enforcement decision was made in error, you may appeal. We want to get
+            this right — we do not want a legitimate member labelled unfairly.
+          </p>
+          <h3>14.1 How to appeal</h3>
+          <ul>
+            <li>Contact us using the details in Section 26 within 30 days of the decision;</li>
+            <li>Use the subject line "Appeal — [your channel name]";</li>
+            <li>Explain clearly why you believe the decision was wrong;</li>
+            <li>Provide any evidence you have — corrected scripts, ownership documents, business
+              records, explanations of disputed content.</li>
+          </ul>
+          <h3>14.2 What we will do</h3>
+          <p>
+            A person who was not involved in the original decision will review your appeal. We may ask
+            for further information. We will aim to respond within a reasonable period, normally 14
+            days, though complex cases may take longer.
+          </p>
+          <h3>14.3 Outcomes</h3>
+          <ul>
+            <li><strong>Upheld</strong> — the original decision stands;</li>
+            <li><strong>Overturned</strong> — the label is removed and the channel is restored;</li>
+            <li><strong>Modified</strong> — the label may be changed, shortened or replaced with a
+              lesser sanction.</li>
+          </ul>
+          <h3>14.4 No automatic reinstatement</h3>
+          <p>
+            Appeals do not suspend the enforcement action while they are pending, unless we decide
+            otherwise. Where a label has been applied for fraud, the label remains visible during the
+            appeal unless we choose to hide it.
+          </p>
+          <h3>14.5 Finality</h3>
+          <p>
+            Our decision on appeal is final within the platform. Nothing in this section limits any
+            legal right you may have under Applicable Law.
+          </p>
+        </section>
+
+        <!-- ---------- 15 ---------- -->
+        <section class="tos-section" id="s15">
+          <div class="sec-head">
+            <div class="sec-num">15</div>
+            <h2 class="sec-title">Third-Party JavaScript and Security</h2>
+          </div>
+          <p>
+            Because our publishing model is built on fetching and executing JavaScript that you supply,
+            we want to be completely transparent about the security implications. This section explains
+            what you are responsible for and what we are responsible for.
+          </p>
+          <h3>15.1 Your responsibility</h3>
+          <ul>
+            <li>You are responsible for the code you submit and for every consequence of that code;</li>
+            <li>You must ensure your JavaScript URL is served from a host you control and trust;</li>
+            <li>You must not embed secrets in your script;</li>
+            <li>You must not use your script to attack, probe or spy on our platform or its users;</li>
+            <li>You must keep your hosting account secure, including credentials and deployment
+              pipelines;</li>
+            <li>You must notify us promptly if you believe your script or host has been compromised.</li>
+          </ul>
+          <h3>15.2 Our measures</h3>
+          <p>
+            We apply reasonable technical measures to protect the platform, which may include sandboxed
+            rendering, network restrictions, content security policies, rate limiting and monitoring.
+            However, we do not guarantee that these measures will detect or block every malicious script
+            before it renders.
+          </p>
+          <h3>15.3 No endorsement by publication</h3>
+          <p>
+            The fact that a channel is published does not mean we have reviewed or endorsed its script.
+            You should treat every third-party channel with the same caution you would apply to any
+            unknown website.
+          </p>
+          <h3>15.4 Visitor responsibility</h3>
+          <p>
+            Visitors to channels are responsible for their own safety: they should not enter credentials
+            on a channel page, should not send money to a channel owner without independent
+            verification, and should report anything that looks suspicious.
+          </p>
+          <div class="callout warn">
+            <div class="callout-title">Security contact</div>
+            <p>
+              If you discover a vulnerability in our platform, please report it responsibly using the
+              contact details in Section 26. We will not pursue action against good-faith security
+              researchers who give us a reasonable opportunity to fix an issue before disclosure.
+            </p>
+          </div>
+        </section>
+
+        <!-- ---------- 16 ---------- -->
+        <section class="tos-section" id="s16">
+          <div class="sec-head">
+            <div class="sec-num">16</div>
+            <h2 class="sec-title">Courses, Programmes and Work Relationships</h2>
+          </div>
+          <p>
+            M.STUDIO channels exist because of the people who learn and work with us. This section
+            clarifies how the channel platform relates to those relationships.
+          </p>
+          <h3>16.1 Channels are a benefit, not a right</h3>
+          <p>
+            Being a student, trainee, collaborator or team member does not automatically create a right
+            to a published channel. Channels are issued and published at our discretion, and we may
+            decline, delay, suspend or remove a channel at any time in accordance with these Terms.
+          </p>
+          <h3>16.2 Independence</h3>
+          <p>
+            A channel is owned and operated by its member. It is not an official MKR Company
+            communication, not a corporate site, and not a statement made on our behalf. Members must
+            not represent their channels as official M.STUDIO or MKR Company publications.
+          </p>
+          <h3>16.3 Course materials</h3>
+          <p>
+            Materials provided during our courses and programmes remain the property of MKR Company or
+            their original authors. You may not reproduce, resell or redistribute course materials inside
+            your channel unless you have written permission.
+          </p>
+          <h3>16.4 Work products</h3>
+          <p>
+            Where you build a channel as part of work performed for MKR Company, the ownership of that
+            work may be governed by a separate agreement. Where such an agreement exists, it controls for
+            that work; these Terms continue to apply to everything else.
+          </p>
+          <h3>16.5 No employment relationship</h3>
+          <p>
+            Publishing a channel does not create an employment, agency, partnership or franchise
+            relationship between you and MKR Company, unless a separate written agreement expressly says
+            so.
+          </p>
+        </section>
+
+        <!-- ---------- 17 ---------- -->
+        <section class="tos-section" id="s17">
+          <div class="sec-head">
+            <div class="sec-num">17</div>
+            <h2 class="sec-title">Intellectual Property Rights</h2>
+          </div>
+          <h3>17.1 Our rights</h3>
+          <p>
+            The M.STUDIO name, logo, design system, source code, page wrapper, directory interface,
+            documentation and all related marks are owned by MKR Company and protected by applicable
+            intellectual property law. You may not use our marks without written permission, except to
+            accurately describe your membership or to link to your channel.
+          </p>
+          <h3>17.2 Your rights</h3>
+          <p>
+            You retain ownership of your original Channel Script and its creative output, subject to the
+            licence granted in Section 7.
+          </p>
+          <h3>17.3 Copyright complaints</h3>
+          <p>
+            If you believe your copyright or other rights have been infringed by a channel, contact us
+            with: your contact details, a description of the protected work, the URL of the allegedly
+            infringing channel, a statement of good-faith belief, and a statement that the information
+            you provide is accurate.
+          </p>
+          <p>
+            We will review the complaint and may remove or disable the material. We may also notify the
+            channel owner and provide them an opportunity to respond. Repeat infringers may have their
+            channels removed permanently.
+          </p>
+          <h3>17.4 Feedback</h3>
+          <p>
+            If you send us suggestions, ideas or feedback, you grant us a non-exclusive, perpetual,
+            royalty-free licence to use it without restriction or compensation.
+          </p>
+        </section>
+
+        <!-- ---------- 18 ---------- -->
+        <section class="tos-section" id="s18">
+          <div class="sec-head">
+            <div class="sec-num">18</div>
+            <h2 class="sec-title">Privacy, Data and Public Visibility</h2>
+          </div>
+          <h3>18.1 Channels are public</h3>
+          <p>
+            Every channel published on M.STUDIO is public by design. Anything you put in your Channel
+            Script may be seen by anyone, indexed by search engines, cached by third parties and copied
+            by visitors. Do not put private information in your channel.
+          </p>
+          <h3>18.2 Data we process</h3>
+          <p>
+            We process the information needed to operate the platform: your JavaScript URL, channel
+            metadata, render logs, request logs, abuse reports and basic technical data such as IP
+            addresses and timestamps.
+          </p>
+          <h3>18.3 Data we do not want</h3>
+          <p>
+            We do not want sensitive personal data on our platform. Do not include identity documents,
+            financial records, medical information, passwords, or data about children in a channel.
+          </p>
+          <h3>18.4 Security and retention</h3>
+          <p>
+            We apply reasonable security measures and retain data only for as long as needed for the
+            purposes described in these Terms, including enforcement, dispute resolution and legal
+            compliance. Evidence relating to fraud may be retained for longer.
+          </p>
+          <h3>18.5 Disclosure</h3>
+          <p>
+            We may disclose information where required by law, where necessary to investigate fraud or
+            spam, where necessary to protect the rights or safety of others, or where necessary to
+            cooperate with law enforcement.
+          </p>
+        </section>
+
+        <!-- ---------- 19 ---------- -->
+        <section class="tos-section" id="s19">
+          <div class="sec-head">
+            <div class="sec-num">19</div>
+            <h2 class="sec-title">Disclaimers of Warranties</h2>
+          </div>
+          <p>
+            The platform and all channels are provided on an <strong>"as is"</strong> and
+            <strong>"as available"</strong> basis, to the fullest extent permitted by law. We make no
+            warranties, express or implied, including warranties of merchantability, fitness for a
+            particular purpose, title, non-infringement, accuracy, availability, security or
+            uninterrupted operation.
+          </p>
+          <p>
+            We do not warrant that:
+          </p>
+          <ul>
+            <li>The platform will be available at any particular time or free of errors;</li>
+            <li>Any channel will render correctly, remain online, or continue to be reachable;</li>
+            <li>Any JavaScript URL supplied by a member will remain live or functional;</li>
+            <li>Any content on a channel is accurate, lawful, complete or safe;</li>
+            <li>Any defect will be corrected within a particular timeframe;</li>
+            <li>The platform will be free of viruses or other harmful components introduced by
+              third-party scripts.</li>
+          </ul>
+          <p>
+            You use the platform at your own risk. You are solely responsible for any reliance you place
+            on a channel, and for the security of your own systems and data.
+          </p>
+        </section>
+
+        <!-- ---------- 20 ---------- -->
+        <section class="tos-section" id="s20">
+          <div class="sec-head">
+            <div class="sec-num">20</div>
+            <h2 class="sec-title">Limitation of Liability</h2>
+          </div>
+          <p>
+            To the maximum extent permitted by Applicable Law, MKR Company, its directors, employees,
+            contractors, partners and agents will not be liable for any indirect, incidental, special,
+            consequential, exemplary or punitive damages, or for any loss of profits, revenue, data,
+            goodwill or business opportunity, arising out of or in connection with:
+          </p>
+          <ul>
+            <li>Your use of, or inability to use, the platform;</li>
+            <li>Any channel, script or link published by a member;</li>
+            <li>Any transaction, payment or interaction between you and a channel owner;</li>
+            <li>Any fraud, spam, misrepresentation or unlawful conduct by a third party;</li>
+            <li>Any unauthorised access to or alteration of your data;</li>
+            <li>Any suspension, removal or labelling of a channel.</li>
+          </ul>
+          <p>
+            Where liability cannot be excluded, our total aggregate liability to you for all claims
+            arising out of or relating to these Terms or the platform is limited to the greater of
+            (a) the amount you paid us, if any, in the twelve months before the claim arose, or
+            (b) a nominal amount of one hundred (100) currency units.
+          </p>
+          <p>
+            Nothing in these Terms excludes or limits liability that cannot be excluded or limited under
+            Applicable Law, including liability for fraud or for death or personal injury caused by our
+            negligence.
+          </p>
+        </section>
+
+        <!-- ---------- 21 ---------- -->
+        <section class="tos-section" id="s21">
+          <div class="sec-head">
+            <div class="sec-num">21</div>
+            <h2 class="sec-title">Indemnification</h2>
+          </div>
+          <p>
+            You agree to indemnify, defend and hold harmless MKR Company and its affiliates, directors,
+            employees, contractors and agents from and against any claims, liabilities, damages, losses,
+            costs and expenses (including reasonable legal fees) arising out of or in any way connected
+            with:
+          </p>
+          <ul>
+            <li>Your Channel Script, your channel, or any content you publish;</li>
+            <li>Your breach of these Terms;</li>
+            <li>Your violation of Applicable Law;</li>
+            <li>Your infringement of the rights of any third party;</li>
+            <li>Any fraud, spam or deceptive conduct carried out through your channel;</li>
+            <li>Any claim by a visitor, customer or counterparty arising from your channel.</li>
+          </ul>
+          <p>
+            We may assume the defence of any matter subject to indemnification, in which case you agree
+            to cooperate with us in asserting any available defences.
+          </p>
+        </section>
+
+        <!-- ---------- 22 ---------- -->
+        <section class="tos-section" id="s22">
+          <div class="sec-head">
+            <div class="sec-num">22</div>
+            <h2 class="sec-title">Suspension and Termination</h2>
+          <h3>22.1 By us</h3>
+          <p>
+            We may suspend or terminate your access to the platform, or remove your channel, at any
+            time, with or without notice, where we reasonably believe that:
+          </p>
+          <ul>
+            <li>You have breached these Terms;</li>
+            <li>Your channel is being used for fraud, spam or deception;</li>
+            <li>Your channel poses a risk to visitors, to other members or to the platform;</li>
+            <li>You have circumvented a previous enforcement action;</li>
+            <li>We are required to do so by law or by a competent authority.</li>
+          </ul>
+          <h3>22.2 By you</h3>
+          <p>
+            You may request removal of your channel at any time. We will process the request within a
+            reasonable period, except where we are required to retain records for legal or enforcement
+            purposes.
+          </p>
+          <h3>22.3 Effect of termination</h3>
+          <p>
+            On termination: your licence to display the page wrapper ends; your channel is removed from
+            the directory; and any FRAUD &amp; SPAM label that has already been applied may remain on
+            record. Sections that by their nature should survive termination — including ownership,
+            disclaimers, limitation of liability, indemnification and governing law — will survive.
+          </p>
+        </section>
+
+        <!-- ---------- 23 ---------- -->
+        <section class="tos-section" id="s23">
+          <div class="sec-head">
+            <div class="sec-num">23</div>
+            <h2 class="sec-title">Changes to These Terms</h2>
+          </div>
+          <p>
+            We may update these Terms from time to time as the platform evolves, as new abuse patterns
+            emerge, or as the law changes. When we make material changes, we will update the "Last
+            updated" date at the top of this page and, where appropriate, notify members directly.
+          </p>
+          <p>
+            Changes take effect when published. Where the change is material, we will normally provide
+            reasonable notice before it takes effect. If you continue to use the platform after the
+            effective date, you accept the updated Terms. If you do not accept them, you must stop using
+            the platform and request removal of your channel.
+          </p>
+          <p>
+            We will not retroactively apply a new prohibition to conduct that was expressly permitted
+            when it occurred, except where the conduct was already unlawful or harmful.
+          </p>
+        </section>
+
+        <!-- ---------- 24 ---------- -->
+        <section class="tos-section" id="s24">
+          <div class="sec-head">
+            <div class="sec-num">24</div>
+            <h2 class="sec-title">Governing Law and Dispute Resolution</h2>
+          </div>
+          <p>
+            These Terms and any dispute arising out of or in connection with them, the platform or any
+            channel are governed by the laws applicable in the jurisdiction where MKR Company is
+            established, without regard to conflict-of-laws principles.
+          </p>
+          <p>
+            Before commencing formal proceedings, you agree to contact us and attempt to resolve the
+            dispute in good faith for a period of at least thirty (30) days. Most issues can be solved
+            through our support and appeal process.
+          </p>
+          <p>
+            Where a dispute cannot be resolved informally, it will be submitted to the competent courts
+            of the jurisdiction where MKR Company is established, unless Applicable Law requires
+            otherwise. Nothing in this section prevents either party from seeking urgent injunctive
+            relief to protect its rights or to prevent ongoing harm.
+          </p>
+          <p>
+            If any provision of these Terms is found to be invalid or unenforceable, the remaining
+            provisions will continue in full force and effect.
+          </p>
+        </section>
+
+        <!-- ---------- 25 ---------- -->
+        <section class="tos-section" id="s25">
+          <div class="sec-head">
+            <div class="sec-num">25</div>
+            <h2 class="sec-title">Miscellaneous Provisions</h2>
+          </div>
+          <h4>Entire agreement</h4>
+          <p>
+            These Terms, together with any policies and notices we publish, constitute the entire
+            agreement between you and us regarding the platform and supersede all prior agreements and
+            understandings.
+          </p>
+          <h4>Severability</h4>
+          <p>
+            If any provision is held invalid, the remaining provisions remain in effect and the invalid
+            provision will be modified to the minimum extent necessary to make it enforceable.
+          </p>
+          <h4>No waiver</h4>
+          <p>
+            Our failure to enforce any provision is not a waiver of that provision or of our right to
+            enforce it later.
+          </p>
+          <h4>Assignment</h4>
+          <p>
+            You may not assign these Terms without our written consent. We may assign them in connection
+            with a merger, acquisition, reorganisation or sale of assets.
+          </p>
+          <h4>Force majeure</h4>
+          <p>
+            We are not liable for delays or failures caused by events beyond our reasonable control,
+            including outages, natural disasters, cyber-attacks, network failures or changes in law.
+          </p>
+          <h4>Notices</h4>
+          <p>
+            We may send notices to the contact details associated with your channel. You may send notices
+            to us using the details in Section 26. Notices are deemed received when sent by email, or on
+            publication when posted on the platform.
+          </p>
+          <h4>Relationship of the parties</h4>
+          <p>
+            Nothing in these Terms creates a partnership, joint venture, agency, employment or franchise
+            relationship between you and MKR Company.
+          </p>
+          <h4>Survival</h4>
+          <p>
+            Provisions relating to ownership, licences, disclaimers, limitation of liability,
+            indemnification, enforcement, evidence preservation and governing law survive termination.
+          </p>
+        </section>
+
+        <!-- ---------- 26 ---------- -->
+        <section class="tos-section" id="s26">
+          <div class="sec-head">
+            <div class="sec-num">26</div>
+            <h2 class="sec-title">Contact Information</h2>
+          </div>
+          <p>
+            Questions about these Terms, reports of fraud or spam, appeals and security disclosures are
+            all welcome. Please use the following contact points.
+          </p>
+          <div class="card-grid">
+            <div class="mini-card">
+              <div class="k">Operator</div>
+              <div class="v">MKR Company<small>Owner and operator of M.STUDIO</small></div>
+            </div>
+            <div class="mini-card">
+              <div class="k">Platform</div>
+              <div class="v">M.STUDIO<small>Channel directory and viewer</small></div>
+            </div>
+            <div class="mini-card">
+              <div class="k">Linked property</div>
+              <div class="v">organization.oneapp.dev<small>Operational endpoint</small></div>
+            </div>
+            <div class="mini-card">
+              <div class="k">Linked property</div>
+              <div class="v">m.taqi-studio.duckdns.org<small>Channel delivery endpoint</small></div>
+            </div>
+          </div>
+          <p>
+            For fraud reports, include the channel name, the channel URL and a description of what you
+            experienced. For appeals, use the subject line "Appeal — [channel name]". For security
+            disclosures, please give us a reasonable opportunity to respond before public disclosure.
+          </p>
+          <div class="callout">
+            <div class="callout-title">A final word</div>
+            <p>
+              M.STUDIO exists to showcase the work of people who learn and build with us. We want your
+              channel to succeed, and we will support you as far as we can. The one thing we will not
+              tolerate is deception. Build something honest, build it well, and you will always be
+              welcome here.
+            </p>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#channels">Channels</a>
+      <a href="terms.html">Terms of Service</a>
+    </div>
+    <p>© <span id="year"></span> M.STUDIO — operated by MKR Company</p>
+    <p class="fine">
+      Linked properties: organization.oneapp.dev · m.taqi-studio.duckdns.org.
+      All channels are submitted and owned by their respective members. Fraud and spam are not tolerated.
+    </p>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top" title="Back to top">↑</button>
+
+  <script>
+    /* ---------- Year ---------- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ---------- Back to top ---------- */
+    const toTop = document.getElementById('toTop');
+    const toggleTop = () => {
+      if (window.scrollY > 620) toTop.classList.add('show');
+      else toTop.classList.remove('show');
+    };
+    window.addEventListener('scroll', toggleTop, { passive: true });
+    toggleTop();
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ---------- TOC scroll-spy ---------- */
+    const tocLinks = Array.from(document.querySelectorAll('#toc-list a'));
+    const sections = tocLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const setActive = (id) => {
+        tocLinks.forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length) setActive(visible[0].target.id);
+        },
+        { rootMargin: '-96px 0px -70% 0px', threshold: 0 }
+      );
+
+      sections.forEach((s) => observer.observe(s));
+    }
+  </script>
+</body>
+</html>
